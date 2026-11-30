@@ -33,7 +33,8 @@
   };
   // tarayıcıda açılan projelerin ekran görüntüleri (img/kapak/<id>.jpg)
   const SHOTS = new Set(["Nobet-ecza", "mont-al", "oyuncu-merkez", "kizak", "xox-oyunu", "kur-ayazi", "kar-js", "nardugan", "kar-tanesi",
-    "piksel-ayaz", "buz-sifre", "sifre-uretici", "wintercle", "pomodoro-zamanlayici", "gorev-listesi", "harcama-takip"]);
+    "piksel-ayaz", "buz-sifre", "sifre-uretici", "wintercle", "pomodoro-zamanlayici", "gorev-listesi", "harcama-takip",
+    "fener-yolu", "buz-diski", "kar-kuresi", "ocak-basi", "masal-makinesi", "metin-olcer", "kis-paleti"]);
   const coverOf = p => COVER[p.id] ? { img: IMG + COVER[p.id][0], video: COVER[p.id][1] ? MEDIA + COVER[p.id][1] + ".mp4" : "" }
     : SHOTS.has(p.id) ? { img: "/img/kapak/" + p.id + ".jpg", video: "" } : null;
 
