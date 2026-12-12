@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enskygr234 Oyunları</title>
+<meta name="description" content="Kış gecelerinde geçen, Türkçe, bağımsız oyunlar. Son Nöbet, Soğuk Gece ve daha fazlası.">
+<meta property="og:title" content="Enskygr234 Oyunları">
+<meta property="og:description" content="Kış gecelerinde geçen, Türkçe, bağımsız oyunlar.">
+<meta property="og:image" content="media/sn5.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0d1118; --card:#111722; --line:#1e2633;
+  --text:#e7ebf2; --dim:#9aa5b5; --ember:#f0a04b; --ember2:#ffcf8a; --ice:#9ec3ff;
+  --serif:"Crimson Pro",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px clamp(18px,4vw,56px);
+  background:linear-gradient(#07090dee,#07090d00);transition:background .3s}
+header.solid{background:#07090df2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font:700 24px var(--serif);letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 14px 3px #f0a04b88}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--dim)}
+nav a:hover,nav a.on{color:var(--text)}
+main{position:relative;z-index:2}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;padding:0 clamp(18px,6vw,90px) 9vh;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);animation:drift 30s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07090df0 0%,#07090d99 40%,#07090d22 75%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+@keyframes drift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero .in{position:relative;z-index:2;max-width:640px}
+.kicker{font:600 13px var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--ember)}
+h1{font:700 clamp(54px,9vw,112px)/0.95 var(--serif);margin:10px 0 16px;letter-spacing:-1px}
+.hero p.lead{font:italic 500 clamp(20px,2.4vw,27px)/1.35 var(--serif);color:#cfd6e2;margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn.pri{background:linear-gradient(180deg,#f6b062,#e2873a);color:#1a0f05;box-shadow:0 8px 30px -8px #f0a04b99}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 36px -8px #f0a04bcc}
+.btn.ghost{border-color:#ffffff30;background:#ffffff0a}
+.btn.ghost:hover{background:#ffffff18}
+.btn.off{background:#1a212c;color:var(--dim);cursor:not-allowed;box-shadow:none}
+.meta{color:var(--dim);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.meta b{color:var(--text);font-weight:600}
+section{padding:90px clamp(18px,6vw,90px)}
+h2{font:700 clamp(34px,4vw,48px) var(--serif);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:#f0a04b55;box-shadow:0 20px 50px -20px #000}
+.card .img{aspect-ratio:16/9;background-size:cover;background-position:center;position:relative}
+.card .img .tag{position:absolute;left:12px;top:12px;background:#07090dcc;border:1px solid #ffffff22;padding:4px 10px;border-radius:20px;font-size:12px;color:var(--ember2)}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:700 30px/1.1 var(--serif)}
+.card p{color:var(--dim);font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;font-size:14px;color:var(--dim)}
+.count{display:inline-flex;align-items:center;gap:6px;color:var(--ember2)}
+.small{font-size:13px;color:var(--dim)}
+/* game page */
+.gp-hero{min-height:78vh}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:46px;align-items:start}
+.about p{font:500 21px/1.55 var(--serif);color:#d4dae5;margin-bottom:16px}
+.feat{list-style:none;margin-top:22px;display:grid;gap:10px}
+.feat li{padding-left:26px;position:relative;color:#cdd4df}
+.feat li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px #f0a04b}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:90px}
+.side dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px;margin:16px 0 22px}
+.side dt{color:var(--dim)} .side dd{text-align:right}
+.side .btn{width:100%;justify-content:center}
+.video{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tabs button{background:#ffffff0c;border:1px solid #ffffff1c;color:var(--dim);padding:8px 16px;border-radius:20px;cursor:pointer;font:500 14px var(--sans)}
+.tabs button.on{color:#1a0f05;background:var(--ember);border-color:var(--ember)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.shots img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%;cursor:zoom-in;transition:transform .2s,opacity .2s}
+.shots img:hover{transform:scale(1.02)}
+#lb{position:fixed;inset:0;background:#000e;z-index:50;display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb img{max-height:90vh;border-radius:8px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:18px;font-size:15px;color:#cdd4df}
+.box b{display:block;color:var(--ember2);font-weight:600;margin-bottom:4px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+/* news */
+.news{display:grid;gap:18px;max-width:860px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:120px 1fr;gap:20px}
+.post time{color:var(--ember2);font-size:14px;font-weight:600}
+.post h3{font:700 26px/1.2 var(--serif);margin-bottom:6px}
+.post p{color:#c8d0dc}
+.post a.more{display:inline-block;margin-top:10px;color:var(--ember);font-weight:600;font-size:14px}
+.other{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.mini .ic{font-size:28px;line-height:1}
+.mini h4{font:700 20px var(--serif)}
+.mini p{font-size:13.5px;color:var(--dim);margin:2px 0 8px}
+.mini .links{display:flex;gap:8px;flex-wrap:wrap}
+.mini .links a{font-size:12.5px;padding:4px 10px;border-radius:14px;background:#ffffff0e;border:1px solid #ffffff1a}
+.mini .links a:hover{background:#f0a04b33}
+footer{position:relative;z-index:2;padding:46px clamp(18px,6vw,90px);border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(30px);background:#1b2330;border:1px solid #f0a04b66;padding:14px 22px;border-radius:12px;z-index:60;opacity:0;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.fade{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .two{grid-template-columns:1fr}
+  .side{position:static}
+  nav{gap:14px;font-size:14px}
+  .post{grid-template-columns:1fr;gap:6px}
+  header{gap:14px}
+  .logo span{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header id="hdr">
+  <a class="logo" href="#/"><i></i><span id="studioName">Oyunlar</span></a>
+  <nav>
+    <a href="#/" data-r="home">Oyunlar</a>
+    <a href="#/haberler" data-r="news">Haberler</a>
+    <a href="/" >Ana site</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>
+  <div id="foot1"></div>
+  <div>Doku ve modeller: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0) · Motor: Godot</div>
+</footer>
+<div id="lb"><img alt=""></div>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script>
+(() => {
+const S = window.STUDIO, GAMES = window.GAMES, NEWS = window.NEWS;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+document.title = S.name;
+$('#studioName').textContent = S.name;
+$('#foot1').innerHTML = `© ${new Date().getFullYear()} ${esc(S.name)}` + (S.discord ? ` · <a href="${esc(S.discord)}" target="_blank" rel="noopener">Discord</a>` : '');
+
+// ---------- download counter (free Abacus counter API) ----------
+const API = 'https://abacus.jasoncameron.dev';
+const counts = {};
+async function getCount(id) {
+  try {
+    const r = await fetch(`${API}/get/${S.counterNamespace}/${id}`);
+    if (!r.ok) return 0;
+    return (await r.json()).value || 0;
+  } catch { return null; }
+}
+async function hit(id) {
+  try {
+    const r = await fetch(`${API}/hit/${S.counterNamespace}/${id}`);
+    if (r.ok) return (await r.json()).value;
+  } catch {}
+  return null;
+}
+function paintCounts(id) {
+  document.querySelectorAll(`[data-count="${id}"]`).forEach((el) => {
+    const v = counts[id];
+    el.textContent = v == null ? '' : `⬇ ${v.toLocaleString('tr-TR')} indirme`;
+  });
+}
+async function loadCounts() {
+  await Promise.all(GAMES.map(async (g) => { counts[g.id] = await getCount(g.id); paintCounts(g.id); }));
+}
+
+// ---------- Google Drive links ----------
+function driveUrl(link) {
+  if (!link) return null;
+  const m = link.match(/\/d\/([\w-]{20,})/) || link.match(/[?&]id=([\w-]{20,})/);
+  return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : link;
+}
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 5200);
+}
+async function download(id) {
+  const g = GAMES.find((x) => x.id === id);
+  const url = driveUrl(g && g.drive);
+  if (!url) { toast('İndirme linki çok yakında eklenecek.'); return; }
+  window.open(url, '_blank', 'noopener');
+  toast('İndirme Google Drive\'da açıldı. "Yine de indir" butonuna basman gerekebilir.');
+  const v = await hit(id);
+  if (v != null) { counts[id] = v; paintCounts(id); }
+}
+window.__dl = download;
+function dlButton(g, big = true) {
+  const ok = !!driveUrl(g.drive);
+  return `<a class="btn ${ok ? 'pri' : 'off'}" href="javascript:void 0" onclick="__dl('${g.id}')">${ok ? '⬇ İndir' : 'Yakında'}${big && ok ? ` <span style="opacity:.7;font-weight:500">· ${esc(g.size)}</span>` : ''}</a>`;
+}
+
+// ---------- views ----------
+function home() {
+  const g0 = GAMES[0];
+  const other = (window.P || []).filter((p) => p.cat === 'game' && !GAMES.some((g) => g.id === p.id));
+  return `
+  <div class="hero fade">
+    <div class="bg" style="background-image:url('${esc(g0.hero)}')"></div>
+    <div class="in">
+      <div class="kicker">${esc(S.name)}</div>
+      <h1>${esc(g0.title)}</h1>
+      <p class="lead">${esc(g0.tagline)}</p>
+      <div class="btns">${dlButton(g0)}<a class="btn ghost" href="#/oyun/${g0.id}">▶ Fragmanı izle</a></div>
+      <div class="meta"><span><b>${esc(g0.genre)}</b></span><span>${esc(g0.platform)}</span><span data-count="${g0.id}"></span></div>
+    </div>
+  </div>
+  <section id="oyunlar">
+    <h2>Oyunlarımız</h2>
+    <div class="grid">
+      ${GAMES.map((g) => `
+      <a class="card fade" href="#/oyun/${g.id}">
+        <div class="img" style="background-image:url('${esc(g.poster)}')"><span class="tag">${esc(g.players)}</span></div>
+        <div class="body">
+          <h3>${esc(g.title)}</h3>
+          <p>${esc(g.tagline)}</p>
+          <div class="small">${esc(g.genre)}</div>
+          <div class="row"><span>v${esc(g.version)} · ${esc(g.size)}</span><span class="count" data-count="${g.id}"></span></div>
+        </div>
+      </a>`).join('')}
+    </div>
+  </section>
+  <section style="padding-top:20px">
+    <h2>Son haberler</h2>
+    ${newsList(NEWS.slice(0, 2))}
+    <p style="margin-top:18px"><a class="btn ghost" href="#/haberler">Tüm haberler →</a></p>
+  </section>
+  ${other.length ? `
+  <section style="padding-top:20px">
+    <h2>Diğer oyunlarımız</h2>
+    <div class="other">
+      ${other.map((p) => `
+      <div class="mini">
+        <div class="ic">${esc(p.icon || '🎮')}</div>
+        <div>
+          <h4>${esc(p.title)}</h4>
+          <p>${esc(p.desc)}</p>
+          <div class="links">
+            ${p.web ? `<a href="${esc(p.web)}">▶ Tarayıcıda oyna</a>` : ''}
+            ${(p.dl || []).map((d) => `<a href="${esc(d.url)}">⬇ ${esc(d.kind)}</a>`).join('')}
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </section>` : ''}`;
+}
+
+function newsList(list) {
+  return `<div class="news">${list.map((n) => {
+    const g = GAMES.find((x) => x.id === n.game);
+    return `<article class="post fade"><time>${fmtDate(n.date)}</time><div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${g ? `<a class="more" href="#/oyun/${g.id}">${esc(g.title)} sayfası →</a>` : ''}</div></article>`;
+  }).join('')}</div>`;
+}
+
+function news() {
+  return `<section style="padding-top:130px"><h2>Haberler ve güncellemeler</h2>${newsList(NEWS)}</section>`;
+}
+
+function game(id) {
+  const g = GAMES.find((x) => x.id === id);
+  if (!g) return `<section style="padding-top:140px"><h2>Oyun bulunamadı</h2><a class="btn ghost" href="#/">← Oyunlar</a></section>`;
+  const tr = g.trailers || [];
+  return `
+  <div class="hero gp-hero fade">
+    <div class="bg" style="background-image:url('${esc(g.hero)}')"></div>
+    <div class="in">
+      <div class="kicker">${esc(g.genre)}</div>
+      <h1>${esc(g.title)}</h1>
+      <p class="lead">${esc(g.tagline)}</p>
+      <div class="btns">${dlButton(g)}${tr.length ? '<a class="btn ghost" href="#video" onclick="document.getElementById(\'video\').scrollIntoView({behavior:\'smooth\'});return false">▶ Fragman</a>' : ''}</div>
+      <div class="meta"><span><b>v${esc(g.version)}</b></span><span>${esc(g.players)}</span><span data-count="${g.id}"></span></div>
+    </div>
+  </div>
+  <section style="padding-top:40px">
+    <div class="two">
+      <div>
+        ${tr.length ? `
+        <div id="video">
+          ${tr.length > 1 ? `<div class="tabs">${tr.map((t, i) => `<button class="${i ? '' : 'on'}" data-v="${i}">${esc(t.title)}</button>`).join('')}</div>` : ''}
+          <div class="video"><video id="vid" controls preload="metadata" poster="${esc(g.poster)}" src="${esc(tr[0].src)}"></video></div>
+        </div>` : ''}
+        <div class="about" style="margin-top:${tr.length ? 34 : 0}px">${g.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+        <ul class="feat">${g.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+        <h2 style="margin-top:50px;font-size:34px">Ekran görüntüleri</h2>
+        <div class="shots">${g.shots.map((s) => `<img loading="lazy" src="${esc(s)}" alt="${esc(g.title)} ekran görüntüsü">`).join('')}</div>
+        <div class="box"><b>Kontroller</b>${esc(g.controls)}</div>
+        <div class="box"><b>Sistem gereksinimi</b>${esc(g.requirements)}</div>
+      </div>
+      <aside class="side">
+        <div style="font:700 28px var(--serif)">${esc(g.title)}</div>
+        <dl>
+          <dt>Sürüm</dt><dd>${esc(g.version)}</dd>
+          <dt>Boyut</dt><dd>${esc(g.size)}</dd>
+          <dt>Platform</dt><dd>${esc(g.platform)}</dd>
+          <dt>Oyuncu</dt><dd>${esc(g.players)}</dd>
+          <dt>Çıkış</dt><dd>${fmtDate(g.released)}</dd>
+          <dt>İndirme</dt><dd class="count" data-count="${g.id}">—</dd>
+        </dl>
+        ${dlButton(g, false)}
+        <p class="small" style="margin-top:14px">Dosya: ${esc(g.file)}<br>Windows "bilinmeyen yayıncı" uyarısı verirse <b>Ek bilgi → Yine de çalıştır</b> de.</p>
+      </aside>
+    </div>
+  </section>`;
+}
+
+// ---------- router ----------
+function route() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  let html; let r = 'home';
+  if (h.startsWith('/oyun/')) { html = game(decodeURIComponent(h.slice(6))); r = ''; }
+  else if (h === '/haberler') { html = news(); r = 'news'; }
+  else html = home();
+  $('#app').innerHTML = html;
+  document.querySelectorAll('nav a[data-r]').forEach((a) => a.classList.toggle('on', a.dataset.r === r));
+  window.scrollTo(0, 0);
+  Object.keys(counts).forEach(paintCounts);
+  // trailer tabs
+  document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+    const g = GAMES.find((x) => location.hash.endsWith(x.id));
+    const v = $('#vid'); v.src = g.trailers[+b.dataset.v].src; v.play().catch(() => {});
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  });
+  document.querySelectorAll('.shots img').forEach((im) => im.onclick = () => { $('#lb img').src = im.src; $('#lb').style.display = 'flex'; });
+}
+$('#lb').onclick = () => { $('#lb').style.display = 'none'; };
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', () => $('#hdr').classList.toggle('solid', scrollY > 40));
+
+// other games from the main site's project list (optional)
+const s = document.createElement('script');
+s.src = '/projects.js';
+s.onload = s.onerror = () => { route(); loadCounts(); };
+document.head.appendChild(s);
+
+// ---------- snow ----------
+const c = $('#snow'), x = c.getContext('2d');
+let W, H, flakes = [];
+function size() { W = c.width = innerWidth; H = c.height = innerHeight; flakes = Array.from({ length: Math.min(160, Math.floor(W / 9)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.4, s: Math.random() * 0.6 + 0.25, d: Math.random() * 2 })); }
+size(); addEventListener('resize', size);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function tick(t) {
+  x.clearRect(0, 0, W, H); x.fillStyle = '#fff';
+  for (const f of flakes) {
+    if (!still) { f.y += f.s; f.x += Math.sin(t / 2000 + f.d) * 0.3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } }
+    x.globalAlpha = 0.25 + f.r / 3; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+  }
+  if (!still) requestAnimationFrame(tick);
+})(0);
+})();
+</script>
+</body>
+</html>
