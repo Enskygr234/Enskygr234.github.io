@@ -132,6 +132,14 @@ footer{position:relative;z-index:2;padding:46px clamp(18px,6vw,90px);border-top:
 </footer>
 <div id="lb"><img alt=""></div>
 <div id="toast"></div>
+<div id="dlm" style="position:fixed;inset:0;background:#000c;z-index:70;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#111722;border:1px solid #f0a04b55;border-radius:16px;padding:28px 30px;width:min(520px,100%)">
+    <div id="dltitle" style="font:700 28px var(--serif);margin-bottom:6px"></div>
+    <div class="small" style="margin-bottom:18px">Sayfayı kapatma. Bitince dosya otomatik kaydedilecek.</div>
+    <div style="height:12px;background:#0a0e14;border-radius:8px;overflow:hidden;border:1px solid #1e2633"><div id="dlbar" style="height:100%;width:0;background:linear-gradient(90deg,#e2873a,#ffcf8a);transition:width .2s"></div></div>
+    <div id="dltxt" style="margin-top:12px;color:#cdd4df;font-size:15px"></div>
+  </div>
+</div>
 <script src="data.js"></script>
 <script>
 (() => {
@@ -180,8 +188,46 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 5200);
 }
+let busy = false;
+async function siteDownload(g) {
+  if (busy) return;
+  busy = true;
+  const m = $('#dlm'); const bar = $('#dlbar'); const txt = $('#dltxt');
+  $('#dltitle').textContent = g.title + ' indiriliyor';
+  m.style.display = 'flex'; bar.style.width = '0%'; txt.textContent = 'Hazırlanıyor...';
+  try {
+    const man = await (await fetch(g.files + 'manifest.json', { cache: 'no-store' })).json();
+    const chunks = []; let got = 0;
+    for (const part of man.parts) {
+      const r = await fetch(g.files + part);
+      if (!r.ok) throw new Error('Parça indirilemedi: ' + part);
+      const rd = r.body.getReader();
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        const pct = Math.min(100, got / man.size * 100);
+        bar.style.width = pct.toFixed(1) + '%';
+        txt.textContent = `${(got / 1048576).toFixed(0)} / ${(man.size / 1048576).toFixed(0)} MB  ·  %${pct.toFixed(0)}`;
+      }
+    }
+    const blob = new Blob(chunks, { type: 'application/octet-stream' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = man.file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    txt.textContent = 'Bitti! Dosya indirilenler klasörüne kaydedildi.';
+    hit(g.id).then((v) => { if (v != null) { counts[g.id] = v; paintCounts(g.id); } });
+    setTimeout(() => { m.style.display = 'none'; }, 2500);
+  } catch (e) {
+    txt.textContent = 'İndirme yarıda kaldı: ' + e.message + ' — tekrar dene.';
+    setTimeout(() => { m.style.display = 'none'; }, 5000);
+  }
+  busy = false;
+}
 async function download(id) {
   const g = GAMES.find((x) => x.id === id);
+  if (g && g.files) return siteDownload(g);
   const url = driveUrl(g && g.drive);
   if (!url) { toast('İndirme linki çok yakında eklenecek.'); return; }
   window.open(url, '_blank', 'noopener');
@@ -191,7 +237,7 @@ async function download(id) {
 }
 window.__dl = download;
 function dlButton(g, big = true) {
-  const ok = !!driveUrl(g.drive);
+  const ok = !!(g.files || driveUrl(g.drive));
   return `<a class="btn ${ok ? 'pri' : 'off'}" href="javascript:void 0" onclick="__dl('${g.id}')">${ok ? '⬇ İndir' : 'Yakında'}${big && ok ? ` <span style="opacity:.7;font-weight:500">· ${esc(g.size)}</span>` : ''}</a>`;
 }
 

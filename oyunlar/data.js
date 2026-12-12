@@ -6,6 +6,8 @@
 //      "Bağlantıya sahip olan herkes" → Bağlantıyı kopyala.
 //   2) Linki aşağıda ilgili oyunun  drive: ""  kısmına yapıştır.
 //      (drive boş kalırsa buton "Yakında" yazar.)
+//  files: sitedeki parçalı kurulum klasörü (manifest.json + part00, part01...).
+//         Doluysa indirme doğrudan siteden yapılır, drive gerekmez.
 // ─────────────────────────────────────────────────────────────
 
 window.STUDIO = {
@@ -27,6 +29,7 @@ window.GAMES = [
     released: "2026-12-11",
     platform: "Windows 10/11 (64 bit)",
     drive: "",
+    files: "dosyalar/son-nobet/",
     file: "SonNobet_Kurulum_2.0.exe",
     poster: "media/sn_poster.jpg",
     hero: "media/sn5.jpg",
@@ -60,6 +63,7 @@ window.GAMES = [
     released: "2026-12-11",
     platform: "Windows 10/11 (64 bit)",
     drive: "",
+    files: "dosyalar/soguk-gece/",
     file: "SogukGece_Kurulum_1.0.exe",
     poster: "media/sg1.jpg",
     hero: "media/sg1.jpg",
