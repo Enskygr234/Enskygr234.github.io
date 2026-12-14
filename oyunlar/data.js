@@ -50,7 +50,7 @@ window.GAMES = [
       "İki son, yaklaşık 30-40 dakika",
     ],
     controls: "WASD yürü · Shift koş · E etkileşim · F fener · Sağ tık dürbün · Boşluk diyaloğu geç",
-    requirements: "Windows 10/11 64 bit · Vulkan destekli ekran kartı (GTX 1060 / RX 580 veya üstü önerilir) · 1 GB boş alan",
+    requirements: "Windows 10/11 64 bit · OpenGL 3.3 destekleyen her ekran kartında açılır (Vulkan destekli kartta daha güzel görünür) · 1 GB boş alan",
   },
   {
     id: "soguk-gece",
@@ -81,12 +81,18 @@ window.GAMES = [
       "Yere düşen arkadaşı kaldırma",
     ],
     controls: "WASD yürü · Shift koş · Sol tık balta · E etkileşim · R ye · F fener · Tab oyuncular",
-    requirements: "Windows 10/11 64 bit · Vulkan destekli ekran kartı · İnternet ya da yerel ağ",
+    requirements: "Windows 10/11 64 bit · OpenGL 3.3 destekleyen ekran kartı (Vulkan varsa daha güzel görünür) · İnternet ya da yerel ağ",
   },
 ];
 
 // Haberler: en yenisi en üstte.
 window.NEWS = [
+  {
+    date: "2026-12-14",
+    title: "Eski ekran kartlarında da açılıyor",
+    game: "son-nobet",
+    body: "Son Nöbet ve Soğuk Gece artık Vulkan desteklemeyen eski ekran kartlarında da açılıyor. Oyun gerekirse kendiliğinden OpenGL'e geçiyor. Başlat menüsüne ayrıca \"eski ekran kartı\" kısayolu da eklendi.",
+  },
   {
     date: "2026-12-11",
     title: "Soğuk Gece çıktı!",
