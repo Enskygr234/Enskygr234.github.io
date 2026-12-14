@@ -91,7 +91,7 @@ window.NEWS = [
     date: "2026-12-14",
     title: "Eski ekran kartlarında da açılıyor",
     game: "son-nobet",
-    body: "Son Nöbet ve Soğuk Gece artık Vulkan desteklemeyen eski ekran kartlarında da açılıyor. Oyun gerekirse kendiliğinden OpenGL'e geçiyor. Başlat menüsüne ayrıca \"eski ekran kartı\" kısayolu da eklendi.",
+    body: "Son Nöbet ve Soğuk Gece artık Vulkan desteklemeyen eski ekran kartlarında da açılıyor. Oyunlar artık OpenGL ile açılıyor. Güçlü ekran kartın varsa Başlat menüsündeki \"yüksek grafik - Vulkan\" kısayoluyla daha güzel görüntü alabilirsin.",
   },
   {
     date: "2026-12-11",
