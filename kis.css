@@ -349,3 +349,10 @@ kbd{font:600 11px/1 var(--body);padding:4px 6px;border-radius:6px;border:1px sol
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* duyuru kartları: duyuru.css koyu zemine göre; bu sitenin açık zemininde okunur renkler */
+#duyurular .wd-kart{--wd-metin:#0e1628;--wd-soluk:#46536a;--wd-buz:#c4262b;--wd-fener:#a34a00;background:#fff;border-color:#dfe5ef;box-shadow:0 18px 40px -30px rgba(14,22,40,.5)}
+#duyurular .wd-kart.wd-sabit{background:#fff;border-color:#f0c9a0}
+#duyurular .wd-kartlar{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}
+#duyurular .wd-kart h3{padding-right:64px;font-size:1.25rem}
+.fd-stage .s4{width:66%;right:0;bottom:4%;transform:rotateY(-14deg) rotateX(6deg) translateZ(70px);z-index:4}
