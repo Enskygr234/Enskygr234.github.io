@@ -2,82 +2,42 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<script src="/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayazle — Türkçe kelime oyunu</title>
-<meta name="description" content="999 seviyeli Türkçe kelime oyunu. Gizli kelimeyi bul, seviye atla, her bölümde zorlaşsın.">
-<meta name="theme-color" content="#0b1626">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<title>Bakımdayız · WinterDeveloper</title>
+<meta name="description" content="WinterDeveloper yenileniyor, kısa süre sonra buradayız.">
+<meta name="theme-color" content="#f6f8fc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#f6f8fc;color:#0d1424;font:17px/1.6 "Onest",system-ui,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
+  main{max-width:600px}
+  svg{width:72px;height:72px;margin:0 auto 22px;display:block;fill:none;stroke:#d92f33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:don 24s linear infinite}
+  @keyframes don{to{transform:rotate(360deg)}}
+  h1{font:700 clamp(28px,7vw,46px)/1.15 "Unbounded","Onest",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
+  p{color:#3a4560;max-width:44ch;margin:0 auto 30px}
+  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#0d1424;background:#fff;border:1px solid rgba(13,20,36,.16)}
+  a:hover{border-color:#0d1424}
+  a.ana{background:#d92f33;border-color:#d92f33;color:#fff}
+  a.ana:hover{background:#bf2427}
+  a:focus-visible{outline:3px solid #0d1424;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){svg{animation:none}}
+</style>
 </head>
 <body>
-<canvas id="kar" aria-hidden="true"></canvas>
-
-<div class="uygulama">
-  <header>
-    <button class="simge" id="yardimDugme" aria-label="Nasıl oynanır">?</button>
-    <h1>AYAZ<span>LE</span></h1>
-    <div class="sag-simgeler">
-      <button class="simge" id="istatistikDugme" aria-label="İstatistikler">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg>
-      </button>
-      <button class="simge" id="ayarDugme" aria-label="Ayarlar">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <nav class="secimler">
-    <div class="sekmeler" role="tablist" aria-label="Oyun modu">
-      <button role="tab" data-mod="seviye" aria-selected="true">Seviyeler</button>
-      <button role="tab" data-mod="gunluk" aria-selected="false">Günlük</button>
-      <button role="tab" data-mod="sureli" aria-selected="false">Süreli</button>
-    </div>
-    <div class="uzunluklar" id="uzunluklar" role="radiogroup" aria-label="Harf sayısı">
-      <button role="radio" data-uzunluk="4" aria-checked="false">4</button>
-      <button role="radio" data-uzunluk="5" aria-checked="true">5</button>
-      <button role="radio" data-uzunluk="6" aria-checked="false">6</button>
-    </div>
+<main>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 4 6-4M18 41l6-4 6 4M7 21l5.3-2.4-.5-6M41 27l-5.3 2.4.5 6M7 27l5.3 2.4-.5 6M41 21l-5.3-2.4.5-6"/></svg>
+  <h1>Site bakımda</h1>
+  <p>WinterDeveloper'ı yeniliyoruz, kısa süre sonra buradayız. İndirdiğin uygulamalar çalışmaya devam ediyor.</p>
+  <nav aria-label="Bağlantılar">
+    <a class="ana" href="https://github.com/Enskygr234/FloatingDock/releases/latest">FloatingDock'u indir</a>
+    <a href="https://github.com/Enskygr234">GitHub</a>
   </nav>
-
-  <div class="seviye-bilgi" id="seviyeBilgi" hidden>
-    <div class="seviye-ust">
-      <button class="harita-dugme" id="haritaDugme" aria-label="Seviye haritası">
-        <span class="harita-simge" aria-hidden="true">🗺️</span>
-        <span><b id="seviyeNo">Seviye 1</b><small id="bolumAd">İlk Kar</small></span>
-      </button>
-      <span class="seviye-sure" id="seviyeSure" hidden>⏱ <b id="seviyeKalan">0:00</b></span>
-      <span class="kar-para" id="karPara" title="Kar tanesi">❄ <b id="karSayi">0</b></span>
-    </div>
-    <div class="sure-cubuk" id="seviyeCubukKap" hidden><i id="seviyeCubuk"></i></div>
-    <div class="ipuclari">
-      <button class="ipucu" id="ipucuHarf">💡 Harf aç <small>30 ❄</small></button>
-      <button class="ipucu" id="ipucuEle">🧹 3 harf ele <small>20 ❄</small></button>
-    </div>
-  </div>
-
-  <div class="sureli-bilgi" id="sureliBilgi" hidden>
-    <div class="sure-cubuk"><i id="sureCubuk"></i></div>
-    <div class="sureli-satir"><span id="kalanSure">2:00</span><button class="pas" id="pasDugme" title="Bu kelimeyi geç (10 saniye ceza)">Pas · −10 sn</button><span>Bulunan: <b id="sureliPuan">0</b></span></div>
-  </div>
-
-  <main id="tahta" aria-label="Tahmin tahtası"></main>
-
-  <div class="klavye" id="klavye" aria-label="Klavye"></div>
-</div>
-
-<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
-
-<!-- Pencereler -->
-<div class="perde" id="perde" hidden>
-  <section class="pencere" id="pencere" role="dialog" aria-modal="true">
-    <button class="kapat" id="kapat" aria-label="Kapat">×</button>
-    <div id="pencereIcerik"></div>
-  </section>
-</div>
-
-<script src="sozluk.js"></script>
-<script src="kelimeler.js"></script>
-<script src="app.js"></script>
+</main>
 </body>
 </html>

@@ -1,118 +1,43 @@
 <!doctype html>
-<html lang="tr" data-wd="pomodoro">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pomodoro Zamanlayıcı · Winterdeveloper</title>
-<style>
-  :root { --bg:#fdf2f2; --card:#fff; --text:#2a1414; --muted:#8a6b6b; --accent:#e5484d; }
-  body.break { --bg:#effaf4; --text:#11291c; --muted:#5f7f6d; --accent:#2f9e64; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; padding:16px; transition:background .4s; }
-  main { width:100%; max-width:420px; background:var(--card); border-radius:18px; padding:32px 24px; text-align:center; box-shadow:0 6px 24px rgba(0,0,0,.08); }
-  .modes { display:flex; gap:6px; justify-content:center; margin-bottom:24px; flex-wrap:wrap; }
-  .modes button { background:transparent; border:1px solid #ddd; color:var(--muted); padding:6px 12px; border-radius:999px; cursor:pointer; }
-  .modes button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-  svg { width:240px; height:240px; }
-  .time { font-size:3.4rem; font-weight:700; font-variant-numeric:tabular-nums; fill:var(--text); }
-  .controls { display:flex; gap:10px; justify-content:center; margin-top:20px; }
-  .controls button { padding:12px 22px; font-size:1rem; border:0; border-radius:10px; cursor:pointer; }
-  #start { background:var(--accent); color:#fff; min-width:120px; }
-  #reset { background:#eee; color:#333; }
-  p { color:var(--muted); margin:18px 0 0; }
-</style>
-<meta name="description" content="Çalışma ve mola sürelerini takip eden ücretsiz Pomodoro zamanlayıcı.">
-<meta name="theme-color" content="#050d1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<script src="/guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bakımdayız · WinterDeveloper</title>
+<meta name="description" content="WinterDeveloper yenileniyor, kısa süre sonra buradayız.">
+<meta name="theme-color" content="#f6f8fc">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wd-kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#f6f8fc;color:#0d1424;font:17px/1.6 "Onest",system-ui,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
+  main{max-width:600px}
+  svg{width:72px;height:72px;margin:0 auto 22px;display:block;fill:none;stroke:#d92f33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:don 24s linear infinite}
+  @keyframes don{to{transform:rotate(360deg)}}
+  h1{font:700 clamp(28px,7vw,46px)/1.15 "Unbounded","Onest",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
+  p{color:#3a4560;max-width:44ch;margin:0 auto 30px}
+  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#0d1424;background:#fff;border:1px solid rgba(13,20,36,.16)}
+  a:hover{border-color:#0d1424}
+  a.ana{background:#d92f33;border-color:#d92f33;color:#fff}
+  a.ana:hover{background:#bf2427}
+  a:focus-visible{outline:3px solid #0d1424;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){svg{animation:none}}
+</style>
 </head>
 <body>
-<a class="wd-geri" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span>Winter<b>developer</b></span></a>
 <main>
-  <div class="modes">
-    <button data-mode="work" class="active">Çalışma</button>
-    <button data-mode="short">Kısa Mola</button>
-    <button data-mode="long">Uzun Mola</button>
-  </div>
-  <svg viewBox="0 0 240 240">
-    <circle cx="120" cy="120" r="108" fill="none" stroke="#eee" stroke-width="12"/>
-    <circle id="ring" cx="120" cy="120" r="108" fill="none" stroke="var(--accent)" stroke-width="12"
-            stroke-linecap="round" transform="rotate(-90 120 120)"/>
-    <text id="time" class="time" x="120" y="138" text-anchor="middle">25:00</text>
-  </svg>
-  <div class="controls">
-    <button id="start">Başlat</button>
-    <button id="reset">Sıfırla</button>
-  </div>
-  <p>Tamamlanan pomodoro: <strong id="done">0</strong></p>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 4 6-4M18 41l6-4 6 4M7 21l5.3-2.4-.5-6M41 27l-5.3 2.4.5 6M7 27l5.3 2.4-.5 6M41 21l-5.3-2.4.5-6"/></svg>
+  <h1>Site bakımda</h1>
+  <p>WinterDeveloper'ı yeniliyoruz, kısa süre sonra buradayız. İndirdiğin uygulamalar çalışmaya devam ediyor.</p>
+  <nav aria-label="Bağlantılar">
+    <a class="ana" href="https://github.com/Enskygr234/FloatingDock/releases/latest">FloatingDock'u indir</a>
+    <a href="https://github.com/Enskygr234">GitHub</a>
+  </nav>
 </main>
-<script>
-  const MODES = { work: 25 * 60, short: 5 * 60, long: 15 * 60 };
-  const ring = document.getElementById('ring');
-  const C = 2 * Math.PI * 108;
-  ring.style.strokeDasharray = C;
-
-  let mode = 'work', total = MODES.work, left = total, timer = null, done = 0;
-
-  function fmt(s) {
-    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  }
-  function draw() {
-    document.getElementById('time').textContent = fmt(left);
-    ring.style.strokeDashoffset = C * (1 - left / total);
-    document.title = `${fmt(left)} · Pomodoro`;
-  }
-  function beep() {
-    try {
-      const ctx = new AudioContext();
-      [0, 0.3, 0.6].forEach(t => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = 880;
-        o.connect(g); g.connect(ctx.destination);
-        g.gain.setValueAtTime(0.2, ctx.currentTime + t);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.25);
-        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.25);
-      });
-    } catch {}
-  }
-  function stop() {
-    clearInterval(timer); timer = null;
-    document.getElementById('start').textContent = 'Başlat';
-  }
-  function setMode(m) {
-    stop();
-    mode = m; total = left = MODES[m];
-    document.body.classList.toggle('break', m !== 'work');
-    document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-    draw();
-  }
-  function tick() {
-    left--;
-    draw();
-    if (left <= 0) {
-      stop(); beep();
-      if (mode === 'work') {
-        done++;
-        document.getElementById('done').textContent = done;
-        setMode(done % 4 === 0 ? 'long' : 'short');
-      } else {
-        setMode('work');
-      }
-    }
-  }
-
-  document.getElementById('start').onclick = () => {
-    if (timer) { stop(); return; }
-    timer = setInterval(tick, 1000);
-    document.getElementById('start').textContent = 'Duraklat';
-  };
-  document.getElementById('reset').onclick = () => setMode(mode);
-  document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-
-  draw();
-</script>
 </body>
 </html>
