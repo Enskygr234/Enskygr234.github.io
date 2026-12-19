@@ -1,43 +1,129 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-<script src="/guard.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bakımdayız · WinterDeveloper</title>
-<meta name="description" content="WinterDeveloper yenileniyor, kısa süre sonra buradayız.">
-<meta name="theme-color" content="#f6f8fc">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#f6f8fc;color:#0d1424;font:17px/1.6 "Onest",system-ui,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
-  main{max-width:600px}
-  svg{width:72px;height:72px;margin:0 auto 22px;display:block;fill:none;stroke:#d92f33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:don 24s linear infinite}
-  @keyframes don{to{transform:rotate(360deg)}}
-  h1{font:700 clamp(28px,7vw,46px)/1.15 "Unbounded","Onest",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
-  p{color:#3a4560;max-width:44ch;margin:0 auto 30px}
-  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#0d1424;background:#fff;border:1px solid rgba(13,20,36,.16)}
-  a:hover{border-color:#0d1424}
-  a.ana{background:#d92f33;border-color:#d92f33;color:#fff}
-  a.ana:hover{background:#bf2427}
-  a:focus-visible{outline:3px solid #0d1424;outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){svg{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#06080d">
+  <meta name="description" content="Son Vardiya — yıkılmasına beş gün kalan bir AVM'de, telsizdeki eski bekçiyle geçen beş gecelik birinci şahıs 3D hikâye oyunu. ENS Developer.">
+  <title>Son Vardiya</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-<main>
-  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 4 6-4M18 41l6-4 6 4M7 21l5.3-2.4-.5-6M41 27l-5.3 2.4.5 6M7 27l5.3 2.4-.5 6M41 21l-5.3-2.4.5-6"/></svg>
-  <h1>Site bakımda</h1>
-  <p>WinterDeveloper'ı yeniliyoruz, kısa süre sonra buradayız. İndirdiğin uygulamalar çalışmaya devam ediyor.</p>
-  <nav aria-label="Bağlantılar">
-    <a class="ana" href="https://github.com/Enskygr234/FloatingDock/releases/latest">FloatingDock'u indir</a>
-    <a href="https://github.com/Enskygr234">GitHub</a>
-  </nav>
-</main>
+  <canvas id="sahne"></canvas>
+  <div id="vinyet"></div>
+
+  <!-- oyun içi gösterge -->
+  <div id="hud" hidden>
+    <div id="solUst">
+      <div class="saatSatir"><span id="geceAd">GECE 1</span><b id="saat">23:00</b></div>
+      <div id="pil" hidden><i></i><span>FENER</span></div>
+      <div id="hedef"><small>GÖREV</small><span></span></div>
+    </div>
+    <div id="pusula" hidden><svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 4 L29 30 L20 24 L11 30 Z" fill="currentColor"/></svg><span>12 m</span></div>
+    <div id="sagUst">
+      <div id="envanter"></div>
+      <button id="menuBtn" class="yuvarlak" aria-label="Duraklat">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="nisangah"><i></i><span></span></div>
+    <div id="telsiz" hidden><div class="ust"><span class="led"></span><b class="kim">NEVZAT</b><small>KANAL 3</small></div><p></p></div>
+    <p id="anlati" hidden></p>
+    <p id="ipucu" hidden></p>
+    <!-- dokunmatik -->
+    <div id="joy" hidden><div class="taban"></div><div class="top"></div></div>
+    <div id="dokunDugmeler" hidden>
+      <button id="fenerBtn" class="yuvarlak buyuk" hidden aria-label="Fener">🔦</button>
+      <button id="etkBtn" hidden>✋ <span></span></button>
+    </div>
+  </div>
+
+  <div id="diyalog" hidden>
+    <div class="kim"></div>
+    <p class="metin"></p>
+    <div class="secimler"></div>
+    <span class="devam">▾</span>
+  </div>
+
+  <div id="kart" hidden>
+    <small class="no"></small>
+    <h2></h2>
+    <span class="saat"></span>
+  </div>
+
+  <div id="incele" class="katman" hidden>
+    <div class="kagit">
+      <small class="tur"></small>
+      <h3></h3>
+      <p></p>
+      <button class="dugme">Tamam</button>
+    </div>
+  </div>
+
+  <div id="geceSonu" class="katman" hidden>
+    <div class="ozet">
+      <small>VARDİYA BİTTİ</small>
+      <h2></h2>
+      <p class="saat">06:00</p>
+      <p class="hatiralar"></p>
+      <button class="dugme">Sonraki gece</button>
+    </div>
+  </div>
+
+  <div id="son" class="katman" hidden>
+    <div class="son-ic">
+      <div class="satirlar"></div>
+      <div class="kunye" hidden>
+        <small>SON</small>
+        <h2></h2>
+        <p class="istat"></p>
+        <p class="sonlar"></p>
+        <div class="dugmeler">
+          <button class="dugme" data-is="yeniden">Baştan başla</button>
+          <button class="dugme ikincil" data-is="ana">Ana menü</button>
+        </div>
+        <p class="imza">ENS Developer</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="perde"></div>
+
+  <div id="baslik">
+    <div class="baslik-ic">
+      <p class="ust-yazi">beş gece · bir AVM · bir telsiz</p>
+      <h1>SON<br>VARDİYA</h1>
+      <p class="slogan">Yıldız Çarşısı yıkılmadan önceki son beş gece.</p>
+      <div class="dugmeler">
+        <button class="dugme" id="devamBtn" hidden>Devam et</button>
+        <button class="dugme" id="basBtn">Vardiyaya başla</button>
+      </div>
+      <button class="sesBtn" id="sesBtn">Ses: açık</button>
+      <p class="kucuk" id="kontrolBilgi"></p>
+      <p class="imza">ENS Developer</p>
+    </div>
+  </div>
+
+  <div id="menu" class="katman" hidden>
+    <div class="kagit menu-ic">
+      <h3>Duraklatıldı</h3>
+      <button class="dugme" data-is="devam">Devam</button>
+      <button class="dugme ikincil" data-is="ses">Ses: açık</button>
+      <button class="dugme ikincil" data-is="hassas">Bakış hızı: orta</button>
+      <button class="dugme ikincil" data-is="ana">Ana menü</button>
+      <p class="kucuk">İlerleme her gecenin başında kaydedilir.</p>
+    </div>
+  </div>
+
+  <div id="dondur">
+    <svg viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="8" width="24" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 40a24 24 0 0 0 20 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M28 50l3 6-6 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <p>Telefonu yan çevir</p>
+  </div>
+
+  <noscript>Son Vardiya için JavaScript gerekiyor.</noscript>
+  <script type="module" src="js/oyun.js"></script>
 </body>
 </html>

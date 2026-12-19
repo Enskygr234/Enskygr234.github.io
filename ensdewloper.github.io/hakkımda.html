@@ -1,43 +1,155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-<script src="/guard.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bakımdayız · WinterDeveloper</title>
-<meta name="description" content="WinterDeveloper yenileniyor, kısa süre sonra buradayız.">
-<meta name="theme-color" content="#f6f8fc">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#f6f8fc;color:#0d1424;font:17px/1.6 "Onest",system-ui,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
-  main{max-width:600px}
-  svg{width:72px;height:72px;margin:0 auto 22px;display:block;fill:none;stroke:#d92f33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:don 24s linear infinite}
-  @keyframes don{to{transform:rotate(360deg)}}
-  h1{font:700 clamp(28px,7vw,46px)/1.15 "Unbounded","Onest",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
-  p{color:#3a4560;max-width:44ch;margin:0 auto 30px}
-  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#0d1424;background:#fff;border:1px solid rgba(13,20,36,.16)}
-  a:hover{border-color:#0d1424}
-  a.ana{background:#d92f33;border-color:#d92f33;color:#fff}
-  a.ana:hover{background:#bf2427}
-  a:focus-visible{outline:3px solid #0d1424;outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){svg{animation:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hakkımda · ENS Developer</title>
+  <meta name="description" content="ENS Developer hakkında: kışı seven, Türk masallarından ilham alan oyunlar ve uygulamalar yapan bir geliştirici.">
+  <meta name="theme-color" content="#f6f8fc">
+  <link rel="icon" href="ayaz-feneri/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ortak.css?v=4">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    .bas { padding: 64px 0 8px; max-width: 760px; }
+    .bas h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+    .bas p { margin-top: 20px; font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--soluk); }
+
+    .rakamlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 44px; background: var(--cizgi); border: 1px solid var(--cizgi); border-radius: 22px; overflow: hidden; }
+    .rakamlar div { padding: 22px 22px 20px; }
+    .rakamlar b { display: block; font-family: var(--yazi-baslik); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .rakamlar span { color: var(--soluk); font-size: .92rem; }
+
+    .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 72px; }
+    h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.035em; margin-bottom: 14px; }
+    .metin p + p { margin-top: 12px; }
+    .metin p { color: var(--soluk); }
+
+    .liste { display: grid; gap: 22px; }
+    .liste h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .liste p { color: var(--soluk); font-size: .95rem; line-height: 1.75; }
+    .liste a { color: var(--metin); text-decoration-color: var(--cizgi); }
+    .liste a:hover { text-decoration-color: var(--fener); }
+
+    .araclar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .araclar span { padding: 6px 13px; border-radius: 99px; background: var(--yuzey); border: 1px solid var(--cizgi); font-size: .9rem; }
+
+    .iletisim { margin-top: 72px; padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: #16224d; color: #eef2fb; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .iletisim h2 { margin: 0; color: #fff; }
+    .iletisim p { color: #c4cde6; margin-top: 6px; }
+    .iletisim .dugmeler { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .iletisim .dugme:not(.fener) { background: transparent; color: #eef2fb; border-color: rgba(255, 255, 255, .25); }
+
+    @media (max-width: 860px) {
+      .rakamlar { grid-template-columns: repeat(2, 1fr); }
+      .ikili { grid-template-columns: 1fr; gap: 40px; }
+      .iletisim .dugmeler { margin-left: 0; }
+    }
+    .bas h1 .isil { background: linear-gradient(100deg, #bfeaff 10%, var(--buz) 40%, #fff 50%, var(--buz) 60%, #bfeaff 90%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: isilti 6s linear infinite; }
+    @keyframes isilti { to { background-position: -250% 0; } }
+    .el { display: inline-block; transform-origin: 70% 70%; animation: salla 2.5s ease-in-out infinite; }
+    @keyframes salla { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
+    .rakamlar div { background: var(--yuzey-dolu); transition: background .3s; }
+    .rakamlar div:hover { background: #16264f; }
+    .rakamlar b { color: var(--metin); text-shadow: 0 0 24px rgba(0, 217, 255, .35); }
+    .araclar span { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), border-color .2s, color .2s; }
+    .araclar span:hover { transform: translateY(-3px) rotate(-3deg); border-color: var(--buz); color: var(--buz); }
+    .iletisim { position: relative; background: linear-gradient(140deg, rgba(255, 181, 71, .18), rgba(18, 32, 66, .7) 60%) !important; border: 1px solid rgba(255, 181, 71, .3); backdrop-filter: blur(8px); }
+  </style>
+  <link rel="stylesheet" href="kar-tema.css?v=1">
 </head>
 <body>
-<main>
-  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 4 6-4M18 41l6-4 6 4M7 21l5.3-2.4-.5-6M41 27l-5.3 2.4.5 6M7 27l5.3 2.4-.5 6M41 21l-5.3-2.4.5-6"/></svg>
-  <h1>Site bakımda</h1>
-  <p>WinterDeveloper'ı yeniliyoruz, kısa süre sonra buradayız. İndirdiğin uygulamalar çalışmaya devam ediyor.</p>
-  <nav aria-label="Bağlantılar">
-    <a class="ana" href="https://github.com/Enskygr234/FloatingDock/releases/latest">FloatingDock'u indir</a>
-    <a href="https://github.com/Enskygr234">GitHub</a>
-  </nav>
-</main>
+  <div class="gok" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="kar" aria-hidden="true"></canvas>
+
+  <header class="ust">
+    <div class="sar">
+      <a class="logo" href="/" aria-label="WinterDeveloper ana sayfa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l2.7-.7-.9-2.6M20 13.5l-2.7.7.9 2.6M4 13.5l2.7.7-.9 2.6M20 10.5l-2.7-.7.9-2.6"/></svg>
+        Winter<span>Developer</span>
+      </a>
+      <nav class="menu" aria-label="Ana menü">
+        <a href="/">Ana sayfa</a>
+        <a href="/#raflar">Projeler</a>
+        <a href="oyunlar.html">Oyun Salonu</a>
+        <a href="hakkımda.html" aria-current="page">Hakkımda</a>
+        <a href="https://github.com/Enskygr234" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sar">
+    <section class="bas" data-belir>
+      <h1><span class="el" aria-hidden="true">👋</span> Merhaba, ben <span class="isil">ENS.</span></h1>
+      <p>Bilgisayara ve yazılım geliştirmeye büyük ilgi duyan, kışı seven bir geliştiriciyim. Bu siteyi projelerimi paylaşmak, öğrendiklerimi göstermek ve biraz da kendimi anlatmak için kurdum.</p>
+    </section>
+
+    <div class="rakamlar" aria-label="Sayılarla" data-belir="buyu">
+      <div><b data-sayi="proje">–</b><span>proje</span></div>
+      <div><b data-sayi="oyun">–</b><span>oyun</span></div>
+      <div><b data-sayi="apk">–</b><span>Android uygulaması</span></div>
+      <div><b data-sayi="windows">–</b><span>Windows programı</span></div>
+    </div>
+
+    <div class="ikili">
+      <section class="metin" data-belir="sol">
+        <h2>Neden kış?</h2>
+        <p>Kışı, karı ve Türk masallarını seviyorum. Yaptığım her şeye biraz ayaz katıyorum: oyunlarımda Karakoncolos, Ayaz Ata, Albastı ve Tepegöz dolaşıyor; sayaçlarım Nardugan'a, yani güneşin yeniden doğduğu kış gündönümüne doğru işliyor.</p>
+        <p>Hedefim kendi yazılım projelerimi büyütmek, açık kaynak topluluklarına katkıda bulunmak ve web ile mobil teknolojilerde ustalaşmak. Projelerimin hepsinin kaynak kodu GitHub'da açık.</p>
+
+        <h2 style="margin-top:40px">Kullandıklarım</h2>
+        <div class="araclar">
+          <span>C#</span><span>.NET 8</span><span>WPF</span><span>JavaScript</span><span>HTML ve CSS</span><span>React</span><span>Vite</span><span>three.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Java</span><span>Python</span><span>Capacitor</span><span>Android Studio</span><span>GitHub Actions</span>
+        </div>
+      </section>
+
+      <section data-belir="sag">
+        <h2>Neler yapıyorum?</h2>
+        <div class="liste" id="liste"></div>
+      </section>
+    </div>
+
+    <section class="iletisim" id="iletisim" data-belir data-egim="3">
+      <div>
+        <h2>Bir fikrin mi var?</h2>
+        <p>Öneri, hata bildirimi ya da sadece selam için yaz.</p>
+      </div>
+      <div class="dugmeler">
+        <a class="dugme fener parla" href="mailto:ensygk115@gmail.com">ensygk115@gmail.com</a>
+        <a class="dugme" href="https://github.com/Enskygr234">GitHub profilim</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="sar">
+      <span>© 2025–<span data-yil>2026</span> ENS Developer</span>
+      <span>Kış gelir, kod yazılır.</span>
+      <a class="sag" href="./">Ana sayfa</a>
+    </div>
+  </footer>
+
+  <script src="ortak.js?v=4"></script>
+  <script src="projeler.js?v=4"></script>
+  <script>
+    (function () {
+      const P = window.PROJELER, G = window.GRUPLAR;
+            const hedefler = {
+        proje: P.length,
+        oyun: P.filter(p => p.grup === "oyun").length,
+        apk: P.filter(p => p.linkler.some(l => l.tip === "apk")).length,
+        windows: P.filter(p => p.tur.includes("windows")).length
+      };
+      document.querySelectorAll("[data-sayi]").forEach(e => { e.textContent = "0"; e.dataset.hedef = hedefler[e.dataset.sayi]; });
+      ENS.sayaclariKur(document.querySelector(".rakamlar"));
+      document.getElementById("liste").innerHTML = G.map((g, i) => `
+        <div data-belir style="--gecikme:${i * 110}ms"><h3>${g.ad}</h3><p>${P.filter(p => p.grup === g.id).map(p => `<a href="./#${p.id}">${p.ad}</a>`).join(", ")}</p></div>`).join("");
+      ENS.belirt(document.getElementById("liste"));
+      document.querySelectorAll(".araclar span").forEach((s, i) => { s.dataset.belir = "buyu"; s.style.setProperty("--gecikme", i * 45 + "ms"); });
+      ENS.belirt(document.querySelector(".araclar"));
+    })();
+  </script>
 </body>
 </html>

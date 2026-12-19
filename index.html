@@ -1,43 +1,125 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-<script src="/guard.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bakımdayız · WinterDeveloper</title>
-<meta name="description" content="WinterDeveloper yenileniyor, kısa süre sonra buradayız.">
-<meta name="theme-color" content="#f6f8fc">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#f6f8fc;color:#0d1424;font:17px/1.6 "Onest",system-ui,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
-  main{max-width:600px}
-  svg{width:72px;height:72px;margin:0 auto 22px;display:block;fill:none;stroke:#d92f33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:don 24s linear infinite}
-  @keyframes don{to{transform:rotate(360deg)}}
-  h1{font:700 clamp(28px,7vw,46px)/1.15 "Unbounded","Onest",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
-  p{color:#3a4560;max-width:44ch;margin:0 auto 30px}
-  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#0d1424;background:#fff;border:1px solid rgba(13,20,36,.16)}
-  a:hover{border-color:#0d1424}
-  a.ana{background:#d92f33;border-color:#d92f33;color:#fff}
-  a.ana:hover{background:#bf2427}
-  a:focus-visible{outline:3px solid #0d1424;outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){svg{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://super-math-8092winterdeveloper-ai.ensygk115.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <script src="guard.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <meta name="description" content="Winter Developer — kışı seven, dijital araçlar ve oyunlar üreten bir geliştirici.">
+  <link rel="canonical" href="https://enskygr234.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://enskygr234.github.io/">
+  <meta property="og:title" content="Winter Developer">
+  <meta property="og:description" content="Kışı seven bir yazılımcının araçları, oyunları ve uygulamaları. Hepsi ücretsiz.">
+  <meta property="og:image" content="https://enskygr234.github.io/img/floatingdock/masaustu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Winter Developer — Kışı seven geliştirici</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="modern.css">
+  <link rel="stylesheet" href="winter.css">
+  <link rel="stylesheet" href="winter-section.css">
+  <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 4 6-4M18 41l6-4 6 4M7 21l5.3-2.4-.5-6M41 27l-5.3 2.4.5 6M7 27l5.3 2.4-.5 6M41 21l-5.3-2.4.5-6"/></svg>
-  <h1>Site bakımda</h1>
-  <p>WinterDeveloper'ı yeniliyoruz, kısa süre sonra buradayız. İndirdiğin uygulamalar çalışmaya devam ediyor.</p>
-  <nav aria-label="Bağlantılar">
-    <a class="ana" href="https://github.com/Enskygr234/FloatingDock/releases/latest">FloatingDock'u indir</a>
-    <a href="https://github.com/Enskygr234">GitHub</a>
-  </nav>
-</main>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar wrap">
+      <a class="brand" href="#top" aria-label="Winter Developer ana sayfa"><span class="brand-mark">❄</span><span>WINTER <i>DEVELOPER</i></span></a>
+    <nav aria-label="Ana menü"><a href="#winter-code">Winter Code</a><a href="#ai">Winter AI</a><a href="#projeler">Projeler</a><a href="#uygulamalar">Uygulamalar</a><a href="#oyunlar">Oyun</a><a href="#hakkimda">Hakkımda</a><a href="https://github.com/Enskygr234" rel="noopener noreferrer">GitHub</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> KOD · KIŞ · YENİ FİKİRLER</div>
+        <h1>Soğuk havada<br><span class="outline">sıcak</span> <span class="lime">fikirler.</span></h1>
+        <p class="hero-text">Burası <strong>Winter Developer</strong> — kışı seven bir yazılımcının dijital köşesi. Merakımı koda, fikirlerimi uygulamalara dönüştürüyorum.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#uygulamalar">Uygulamaları keşfet <span>↓</span></a><a class="button button-quiet" href="#oyunlar">3D oyunu gör <span>↗</span></a></div>
+        <div class="hero-note"><span class="note-line"></span> EN İYİ FİKİRLER KIŞIN GELİR <span class="snowflake">❄</span></div>
+      </div>
+      <div class="hero-art" aria-label="Kod ve yaratıcı fikirleri temsil eden soyut çizim">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-center"><span class="art-spark">❄</span><span class="art-code">&lt;code /&gt;</span></div>
+        <div class="float-card card-top"><span class="mini-icon">❄</span><span>winter.dev</span><i>BUILDING</i></div>
+        <div class="float-card card-bottom"><span class="tiny-square"></span><span>yeni fikir yükleniyor...</span><span class="cursor">_</span></div>
+        <span class="star star-a">✳</span><span class="star star-b">✦</span><span class="art-label">BUILD · LEARN · REPEAT</span>
+      </div>
+      <div class="hero-index">01 <span>/</span> 06</div>
+    </section>
+
+    <section class="winter-code-section" id="winter-code">
+      <div class="wrap winter-code-wrap">
+        <div class="winter-code-heading"><div><div class="eyebrow"><span class="section-number">01</span> WINTER DEVELOPER MANIFESTOSU</div><h2>Kışın ritmi.<br><span>Kodun akışı.</span></h2></div><p>Dışarıda kar, ekranda yeni bir fikir.<br>Benim üretme mevsimim hep kış.</p></div>
+        <div class="winter-values">
+          <article class="winter-value"><span class="value-mark">❄</span><span class="value-index">01 / SAKİNLİK</span><h3>Yavaşla, <br>odaklan.</h3><p>Kışın sessizliği, derin çalışmak ve iyi fikirlere alan açmak için birebir.</p></article>
+          <article class="winter-value"><span class="value-mark value-code">&lt;/&gt;</span><span class="value-index">02 / MERAK</span><h3>Kurcala, <br>öğren.</h3><p>Her proje yeni bir şey denemek, bozup yeniden yapmak için fırsat.</p></article>
+          <article class="winter-value"><span class="value-mark value-spark">✦</span><span class="value-index">03 / ÜRETİM</span><h3>Fikrini <br>paylaş.</h3><p>Küçük başlayan işler de büyüyebilir. Yeter ki ilk satır yazılsın.</p></article>
+        </div>
+        <div class="winter-signoff"><span>MADE FOR COLD DAYS &amp; GOOD IDEAS</span><span>❄ <i>WINTER DEVELOPER</i></span></div>
+      </div>
+    </section>
+
+    <section class="ai-section" id="ai">
+      <div class="wrap ai-wrap">
+        <div class="ai-copy"><div class="eyebrow"><span class="section-number">02</span> WINTER DEVELOPER LAB</div><h2>Bir fikrin mi var?<br><span>Birlikte açalım.</span></h2><p>Winter AI kod, proje fikirleri, öğrenme planı ve yazılarını geliştirmede yardımcı olur. Türkçe konuşur, sohbet boyunca söylediklerini hatırlar.</p><p class="ai-privacy">Mesajların cevap üretmek için yapay zeka sağlayıcısına (Groq) iletilir. Sohbet bu sekmede durur; özel bilgilerini yazma.</p></div>
+        <div class="ai-card">
+          <div class="ai-top"><span class="ai-logo" aria-hidden="true">❄</span><div><b>Winter AI</b><small>Yapay zeka, hata yapabilir</small></div><button type="button" class="ai-clear" id="ai-clear">Temizle</button></div>
+          <div class="ai-log" id="ai-log" role="log" aria-live="polite" tabindex="0" aria-label="Sohbet"></div>
+          <div class="ai-chips" id="ai-chips"><button type="button">Portfolyoma yeni proje fikri ver</button><button type="button">Bana haftalık öğrenme planı hazırla</button><button type="button">Bana bir oyun öner</button></div>
+          <form class="ai-form" id="ai-form"><label class="sr-only" for="ai-in">Mesajın</label><textarea id="ai-in" rows="1" maxlength="1200" placeholder="Winter AI’ya bir şey sor…" enterkeyhint="send"></textarea><button type="submit" id="ai-send" aria-label="Gönder">↑</button></form>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projeler">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow"><span class="section-number">03</span> SEÇME PROJELER</div><h2>Kışın <span class="lime">yaptıklarım.</span></h2></div><p>Oyunlar, uygulamalar ve küçük araçlar. Hepsi ücretsiz.</p></div>
+        <div class="project-grid">
+          <article class="project-card big"><div class="project-art"><img src="img/floatingdock/masaustu.jpg" alt="FloatingDock ile Windows masaüstü: altta yüzen dock, üstte kapsül" width="1600" height="900" loading="lazy" decoding="async"></div><div class="project-info"><div><div class="project-meta"><span>WINDOWS 10 / 11</span></div><h3>FloatingDock</h3><p>Görev çubuğunun yerine yüzen bir dock. Müzik, Wi‑Fi, ses ve saat tek yerde; üstte işlemci sıcaklığı kapsülü, PIN’li kilit ve Android telefon bağlantısı var.</p></div><div class="project-actions"><a href="https://github.com/Enskygr234/FloatingDock/releases/latest" rel="noopener noreferrer" aria-label="FloatingDock: İndir">İndir</a></div></div></article>
+          <article class="project-card"><div class="project-art"><img src="oyunlar/media/sn_poster.jpg" alt="Son Nöbet oyunundan görüntü" width="1280" height="562" loading="lazy" decoding="async"></div><div class="project-info"><div><div class="project-meta"><span>OYUN · WINDOWS</span></div><h3>Son Nöbet</h3><p>Kartal Tepesi yangın kulesinde son gece. Birinci şahıs hikâye ve gerilim oyunu, iki sonu var.</p></div><div class="project-actions"><a href="/oyunlar/#/oyun/son-nobet" aria-label="Son Nöbet: Oyuna git">Oyuna git</a></div></div></article>
+          <article class="project-card"><div class="project-art"><img src="oyunlar/media/sg1.jpg" alt="Soğuk Gece oyunundan görüntü" width="960" height="540" loading="lazy" decoding="async"></div><div class="project-info"><div><div class="project-meta"><span>ONLİNE OYUN · WINDOWS</span></div><h3>Soğuk Gece</h3><p>8 kişiye kadar online hayatta kalma. Kamp ateşini yanık tutun, kurtlardan korunun.</p></div><div class="project-actions"><a href="/oyunlar/#/oyun/soguk-gece" aria-label="Soğuk Gece: Oyuna git">Oyuna git</a></div></div></article>
+          <article class="project-card"><div class="project-art"><img src="img/kapak/ayazle.jpg" alt="Ayazle kelime oyununun tahtası" width="960" height="600" loading="lazy" decoding="async"></div><div class="project-info"><div><div class="project-meta"><span>TARAYICI OYUNU</span></div><h3>Ayazle</h3><p>Türkçe kelime oyunu. Her gün yeni bir kelime, 6 hakta bul ve anlamını öğren.</p></div><div class="project-actions"><a href="/ayazle/" aria-label="Ayazle: Oyna">Oyna</a></div></div></article>
+          <article class="project-card"><div class="project-art"><img src="img/kapak/nardugan.jpg" alt="Nardugan sayfası: kış gündönümüne geri sayım" width="960" height="600" loading="lazy" decoding="async"></div><div class="project-info"><div><div class="project-meta"><span>WEB</span></div><h3>Nardugan</h3><p>Yılın en uzun gecesine canlı geri sayım. Gündönümü anını astronomik olarak hesaplar.</p></div><div class="project-actions"><a href="/nardugan/" aria-label="Nardugan: Aç">Aç</a></div></div></article>
+        </div>
+        <a class="all-projects" href="projeler.html"><span>Bütün projeleri gör</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="apps-section" id="uygulamalar">
+      <div class="wrap">
+        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">04</span> WINTER DEVELOPER ARAÇLARI</div><h2>Kış araç kutusu<span>.</span></h2></div><p>Günlük işler ve küçük kod molaları için beş Windows uygulaması.</p></div>
+        <a class="setup-download" href="downloads/WinterDeveloperSetup.exe" download><span class="setup-icon">❄</span><span class="setup-copy"><small>TEK KURULUM DOSYASI</small><strong>Winter Developer araçlarını yükle</strong><i>Beş uygulama · masaüstü ve Başlat menüsü kısayolları</i></span><span class="download-action">Setup indir <b>↓</b></span></a>
+        <div class="app-download-grid">
+          <article class="app-download-card"><span class="app-card-index">01 / YAZ</span><span class="app-card-icon">✎</span><h3>Winter Notlar</h3><p>Birden fazla not, tam metin arama, etiketler, otomatik kayıt ve Markdown dışa aktarma.</p><a href="downloads/WinterNotlar.zip" download>EXE paketini indir <b>↓</b></a></article>
+          <article class="app-download-card"><span class="app-card-index">02 / ODAKLAN</span><span class="app-card-icon">◯</span><h3>Winter Odak</h3><p>Özel odak/mola döngüleri, otomatik uzun mola ve günlük oturum istatistikleri.</p><a href="downloads/WinterOdak.zip" download>EXE paketini indir <b>↓</b></a></article>
+          <article class="app-download-card"><span class="app-card-index">03 / DÜZENLE</span><span class="app-card-icon">{ }</span><h3>Winter JSON</h3><p>JSON doğrulama, satır/sütun hata konumu, sıralama ve dosya aktarımı.</p><a href="downloads/WinterJSON.zip" download>EXE paketini indir <b>↓</b></a></article>
+          <article class="app-download-card"><span class="app-card-index">04 / ADLANDIR</span><span class="app-card-icon">⇄</span><h3>Winter Dosya Adı</h3><p>Şablonlar, uzantı filtresi, alt klasör tarama, çakışma kontrolü ve geri alma.</p><a href="downloads/WinterDosyaAdi.zip" download>EXE paketini indir <b>↓</b></a></article>
+          <article class="app-download-card"><span class="app-card-index">05 / DÖNÜŞTÜR</span><span class="app-card-icon">℉</span><h3>Winter Dönüştür</h3><p>10 kategori, farklı birimler, dönüşüm geçmişi ve tek tıkla kopyalama.</p><a href="downloads/WinterDonustur.zip" download>EXE paketini indir <b>↓</b></a></article>
+        </div>
+        <p class="apps-requirement">Windows 10/11 · <a href="https://dotnet.microsoft.com/download/dotnet/8.0" rel="noopener noreferrer">.NET 8 Windows Desktop Runtime</a> gerekir. ZIP paketleri EXE ve çalışma dosyalarını içerir.</p>
+      </div>
+    </section>
+
+    <section class="games-section" id="oyunlar">
+      <div class="wrap">
+        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">05</span> WINTER DEVELOPER PLAY</div><h2>Karlı vadiye adım at<span>.</span></h2></div><p>Kristalleri topla, kış ormanını keşfet. Winter Developer’ın yeni 3D oyunu.</p></div>
+        <a class="setup-download game-download" href="downloads/WinterKristalAvcisi.exe" download><span class="setup-icon">✧</span><span class="setup-copy"><small>TEK DOSYA · WINDOWS 10/11 · x64</small><strong>Winter Kristal Avcısı</strong><i>3D karlı vadi · 8 kristal · çevrimdışı oynanır</i></span><span class="download-action">Oyunu indir <b>↓</b></span></a>
+        <p class="apps-requirement">WASD ile hareket et · Q/E ile dön · Shift ile koş. Başlamak için Enter’a bas.</p>
+      </div>
+    </section>
+
+    <section class="about-section wrap" id="hakkimda">
+      <div class="about-label"><div class="eyebrow"><span class="section-number">06</span> WINTER DEVELOPER</div><h2>Kış modu:<br>hep <span class="lime">açık.</span></h2></div>
+      <div class="about-copy"><p>Kışı, sakinliğini ve kar yağarken içeride bir şeyler üretme hissini seviyorum. Kod yazmak da benim için böyle: merak ettiğim fikirleri küçük küçük gerçeğe dönüştürmek.</p><p>Winter Developer, kış sevgimle yazılım merakımın buluştuğu kişisel markam. Burada dijital araçları, oyunları ve öğrenme yolculuğumu paylaşıyorum.</p><div class="about-bottom"><span>MASAMDA ŞU AN</span><div class="skill-pills"><span>Web geliştirme</span><span>JavaScript</span><span>Bir fincan çay ☕</span></div></div></div>
+    </section>
+    <section class="closing wrap"><span class="closing-star">❄</span><div><div class="eyebrow">WINTER DEVELOPER — KIŞ ARAÇLARI</div><h2>Kar yağarken de<br><span class="lime">kod yaz.</span></h2></div><a href="#uygulamalar" class="round-link" aria-label="Uygulamalara git">↓</a></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark">❄</span><span>WINTER <i>DEVELOPER</i></span></a><span>© 2026 · kışı seven bir yazılımcı tarafından yapıldı <b>❄</b></span><a href="#top">Başa dön ↑</a></footer>
+<script src="winter-ai.js" defer></script>
 </body>
 </html>
