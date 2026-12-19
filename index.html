@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://super-math-8092winterdeveloper-ai.ensygk115.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://super-math-8092winterdeveloper-ai.ensygk115.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <script src="guard.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
@@ -25,12 +25,14 @@
   <link rel="stylesheet" href="winter-section.css">
   <link rel="stylesheet" href="apps.css">
   <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="duyuru.css">
+  <link rel="stylesheet" href="tanitim.css">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <header class="topbar wrap">
       <a class="brand" href="#top" aria-label="Winter Developer ana sayfa"><span class="brand-mark">❄</span><span>WINTER <i>DEVELOPER</i></span></a>
-    <nav aria-label="Ana menü"><a href="#winter-code">Winter Code</a><a href="#ai">Winter AI</a><a href="#projeler">Projeler</a><a href="#uygulamalar">Uygulamalar</a><a href="#oyunlar">Oyun</a><a href="#hakkimda">Hakkımda</a><a href="https://github.com/Enskygr234" rel="noopener noreferrer">GitHub</a></nav>
+    <nav aria-label="Ana menü"><a href="#winter-code">Winter Code</a><a href="#ai">Winter AI</a><a href="#projeler">Projeler</a><a href="#tanitimlar">Tanıtımlar</a><a href="#uygulamalar">Uygulamalar</a><a href="#oyunlar">Oyun</a><a href="#hakkimda">Hakkımda</a><a href="https://github.com/Enskygr234" rel="noopener noreferrer">GitHub</a></nav>
   </header>
 
   <main id="top">
@@ -49,8 +51,10 @@
         <div class="float-card card-bottom"><span class="tiny-square"></span><span>yeni fikir yükleniyor...</span><span class="cursor">_</span></div>
         <span class="star star-a">✳</span><span class="star star-b">✦</span><span class="art-label">BUILD · LEARN · REPEAT</span>
       </div>
-      <div class="hero-index">01 <span>/</span> 06</div>
+      <div class="hero-index">01 <span>/</span> 07</div>
     </section>
+
+    <section class="duyuru-section wrap" id="duyuru" data-duyuru-bolum aria-label="Duyurular" hidden><div id="duyurular"></div></section>
 
     <section class="winter-code-section" id="winter-code">
       <div class="wrap winter-code-wrap">
@@ -90,9 +94,40 @@
       </div>
     </section>
 
+    <section class="tanitim-section" id="tanitimlar">
+      <div class="wrap">
+        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">04</span> TANITIMLAR</div><h2>Önce izle, <span>sonra indir.</span></h2></div><p>Oyunların ve uygulamaların kısa videoları.</p></div>
+        <div class="fd-tanitim">
+          <button type="button" class="tv-kapak" data-video="/video/floatingdock.mp4" data-ad="FloatingDock 2.0 tanıtımı" data-git="https://github.com/Enskygr234/FloatingDock/releases/latest/download/FloatingDock.exe" data-git-ad="Windows için indir" aria-label="FloatingDock tanıtımını izle, 0:34"><img src="img/floatingdock/masaustu.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"><span class="tv-oynat">Tanıtımı izle · 0:34</span></button>
+          <div class="fd-yazi">
+            <h3>Görev çubuğun havada süzülsün.</h3>
+            <p>Uygulamalar, çalan müzik, Wi‑Fi, ses ve saat altta tek bir dock'ta. Üstteki küçük kapsül CPU sıcaklığını, CPU ve RAM kullanımını gösterir.</p>
+            <ul><li>PIN'li güvenlik kilidi: biri dokununca siren çalar</li><li>Pano geçmişi, oyun modu ve çalışma alanları</li><li>Android telefonundan bildirim, dosya ve pil bilgisi</li><li>Windows 10 ve 11'de kurulumsuz çalışır</li></ul>
+            <div class="fd-dugme"><a href="https://github.com/Enskygr234/FloatingDock/releases/latest/download/FloatingDock.exe" rel="noopener noreferrer">FloatingDock'u indir</a><a href="https://github.com/Enskygr234/FloatingDock/releases/tag/android-son" rel="noopener noreferrer">Telefon uygulaması</a></div>
+          </div>
+        </div>
+        <ul class="tv-liste">
+          <li><button type="button" class="tv-kapak" data-video="/oyunlar/media/sn_tanitim.mp4" data-ad="Son Nöbet" data-git="/oyunlar/#/oyun/son-nobet" data-git-ad="Oyuna git" aria-label="Son Nöbet tanıtımını izle, 0:49"><img src="img/tanitim/sonnobet.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:49</span></button><h3>Son Nöbet</h3><p>Yangın kulesinde son gece.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/oyunlar/media/sn_fragman2.mp4" data-ad="Son Nöbet: ikinci fragman" data-git="/oyunlar/#/oyun/son-nobet" data-git-ad="Oyuna git" aria-label="Son Nöbet: ikinci fragman tanıtımını izle, 0:24"><img src="img/tanitim/sonnobet2.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:24</span></button><h3>Son Nöbet: ikinci fragman</h3><p>&quot;Işığı yanık tut oğlum.&quot;</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/sonvardiya.mp4" data-ad="Son Vardiya" data-git="/ensdewloper.github.io/son-vardiya/" data-git-ad="Oyna" aria-label="Son Vardiya tanıtımını izle, 0:55"><img src="img/tanitim/sonvardiya.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:55</span></button><h3>Son Vardiya</h3><p>Telsizdeki ses kime ait?</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/sontren.mp4" data-ad="Son Tren" data-git="/Son-Tren/" data-git-ad="Oyna" aria-label="Son Tren tanıtımını izle, 1:44"><img src="img/tanitim/sontren.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">1:44</span></button><h3>Son Tren</h3><p>Ne söylediğin önemli.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/mahalle.mp4" data-ad="Mahalle" data-git="/mahalle/" data-git-ad="Oyna" aria-label="Mahalle tanıtımını izle, 1:02"><img src="img/tanitim/mahalle.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">1:02</span></button><h3>Mahalle</h3><p>Akasya Sokağı, 1996.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/feneri.mp4" data-ad="Ayaz Ata&#x27;nın Feneri" data-git="https://github.com/Enskygr234/winter-browser-releases/releases/download/wd-ensdewloper/AyazFeneri.apk" data-git-ad="Android için indir" aria-label="Ayaz Ata&#x27;nın Feneri tanıtımını izle, 0:47"><img src="img/tanitim/feneri.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:47</span></button><h3>Ayaz Ata&#x27;nın Feneri</h3><p>Bir Nardugan masalı, platform oyunu.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/ayazle.mp4" data-ad="Ayazle" data-git="/ayazle/" data-git-ad="Oyna" aria-label="Ayazle tanıtımını izle, 0:35"><img src="img/tanitim/ayazle.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:35</span></button><h3>Ayazle</h3><p>Her gün yeni bir kelime.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/karbirlestir.mp4" data-ad="Kar Birleştir" data-git="/kar-birlestir/" data-git-ad="Oyna" aria-label="Kar Birleştir tanıtımını izle, 0:26"><img src="img/tanitim/karbirlestir.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:26</span></button><h3>Kar Birleştir</h3><p>Kar tanesinden Ayaz Ata&#x27;ya.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/buzkirici.mp4" data-ad="Buz Kırıcı" data-git="/buz-kirici/" data-git-ad="Oyna" aria-label="Buz Kırıcı tanıtımını izle, 0:32"><img src="img/tanitim/buzkirici.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:32</span></button><h3>Buz Kırıcı</h3><p>8 bölüm, her biri farklı.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/winterball.mp4" data-ad="Winterball" data-git="/Winterball/" data-git-ad="Aç" aria-label="Winterball tanıtımını izle, 0:37"><img src="img/tanitim/winterball.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:37</span></button><h3>Winterball</h3><p>Canlı skorlar, maç olayları, puan durumları.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/golhaber.mp4" data-ad="GolHaber" data-git="https://github.com/Enskygr234/winter-browser-releases/releases/download/wd-golhaber/GolHaber.apk" data-git-ad="Android için indir" aria-label="GolHaber tanıtımını izle, 0:41"><img src="img/tanitim/golhaber.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:41</span></button><h3>GolHaber</h3><p>Gol olunca hemen haber verir.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/wintergym.mp4" data-ad="Winter Gym" data-git="https://github.com/Enskygr234/winter-browser-releases/releases/download/wd-winter-gym/demir-fitness.apk" data-git-ad="Android için indir" aria-label="Winter Gym tanıtımını izle, 0:52"><img src="img/tanitim/wintergym.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:52</span></button><h3>Winter Gym</h3><p>Kaç set, kaç tekrar, kaç kilo.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/ensdewloper.github.io/img/video/tarifler.mp4" data-ad="Yemek Tarifleri" data-git="https://github.com/Enskygr234/winter-browser-releases/releases/download/wd-ensdewloper/YemekTarifleri.apk" data-git-ad="Android için indir" aria-label="Yemek Tarifleri tanıtımını izle, 0:34"><img src="img/tanitim/tarifler.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:34</span></button><h3>Yemek Tarifleri</h3><p>Mutfakta yanında, internetsiz.</p></li>
+          <li><button type="button" class="tv-kapak" data-video="/mont-al/mont-al-tanitim.mp4" data-ad="Mont Al" data-git="/mont-al/" data-git-ad="Aç" aria-label="Mont Al tanıtımını izle, 0:18"><img src="img/tanitim/montal.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tv-oynat">0:18</span></button><h3>Mont Al</h3><p>Havaya bakar, ne giyeceğini söyler.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="apps-section" id="uygulamalar">
       <div class="wrap">
-        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">04</span> WINDOWS VE ANDROID</div><h2>Kış araç kutusu<span>.</span></h2></div><p>Bilgisayarın ve telefonun için yaptığım uygulamalar.</p></div>
+        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">05</span> WINDOWS VE ANDROID</div><h2>Kış araç kutusu<span>.</span></h2></div><p>Bilgisayarın ve telefonun için yaptığım uygulamalar.</p></div>
         <a class="setup-download" href="https://github.com/Enskygr234/FloatingDock/releases/tag/android-son" rel="noopener noreferrer"><span class="setup-icon" aria-hidden="true">❄</span><span class="setup-copy"><small>ANDROID 8 VE ÜSTÜ</small><strong>FloatingDock telefon uygulaması</strong><i>Bildirimler, pano ve dosyalar telefonundan bilgisayarına</i></span><span class="download-action">APK indir <b>↓</b></span></a>
         <div class="app-download-grid">
           <article class="app-download-card"><span class="app-card-index">01 / WINDOWS</span><span class="app-card-icon" aria-hidden="true">⌕</span><h3>Buz Arşiv</h3><p>“Nereye kaydettim?” dediğin dosyayı anında bulur, yanlışlıkla sildiğini geri getirmeye çalışır.</p><a href="https://github.com/Enskygr234/winter-browser-releases/releases/download/wd-buz-arsiv/BuzArsiv.exe" rel="noopener noreferrer" aria-label="Buz Arşiv: Windows için indir">Windows için indir <b>↓</b></a></article>
@@ -107,7 +142,7 @@
 
     <section class="games-section" id="oyunlar">
       <div class="wrap">
-        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">05</span> WINTER DEVELOPER PLAY</div><h2>Buzlu yolda yarış<span>.</span></h2></div><p>İndirmeden, tarayıcıda oyna.</p></div>
+        <div class="apps-heading"><div><div class="eyebrow"><span class="section-number">06</span> WINTER DEVELOPER PLAY</div><h2>Buzlu yolda yarış<span>.</span></h2></div><p>İndirmeden, tarayıcıda oyna.</p></div>
         <a class="setup-download game-download" href="/ayaz-gecesi/"><span class="setup-icon" aria-hidden="true">✧</span><span class="setup-copy"><small>3D · ONLİNE · 4 KİŞİYE KADAR</small><strong>Ayaz Gecesi</strong><i>Karlı dağ yolunda gece yarışı. Oda kur, kodu arkadaşına ver.</i></span><span class="download-action">Hemen oyna <b>→</b></span></a>
         <div class="app-download-grid">
           <article class="app-download-card"><span class="app-card-index">01 / HİKÂYE</span><span class="app-card-icon" aria-hidden="true">☾</span><h3>Son Tren</h3><p>Bir gece treninde uyanıyorsun. Elinde varış yeri boş bir bilet var.</p><a href="/Son-Tren/" aria-label="Son Tren: Oyna">Oyna <b>→</b></a></article>
@@ -118,12 +153,14 @@
     </section>
 
     <section class="about-section wrap" id="hakkimda">
-      <div class="about-label"><div class="eyebrow"><span class="section-number">06</span> WINTER DEVELOPER</div><h2>Kış modu:<br>hep <span class="lime">açık.</span></h2></div>
+      <div class="about-label"><div class="eyebrow"><span class="section-number">07</span> WINTER DEVELOPER</div><h2>Kış modu:<br>hep <span class="lime">açık.</span></h2></div>
       <div class="about-copy"><p>Kışı, sakinliğini ve kar yağarken içeride bir şeyler üretme hissini seviyorum. Kod yazmak da benim için böyle: merak ettiğim fikirleri küçük küçük gerçeğe dönüştürmek.</p><p>Winter Developer, kış sevgimle yazılım merakımın buluştuğu kişisel markam. Burada dijital araçları, oyunları ve öğrenme yolculuğumu paylaşıyorum.</p><div class="about-bottom"><span>MASAMDA ŞU AN</span><div class="skill-pills"><span>Web geliştirme</span><span>JavaScript</span><span>Bir fincan çay ☕</span></div></div></div>
     </section>
     <section class="closing wrap"><span class="closing-star">❄</span><div><div class="eyebrow">WINTER DEVELOPER — KIŞ ARAÇLARI</div><h2>Kar yağarken de<br><span class="lime">kod yaz.</span></h2></div><a href="#uygulamalar" class="round-link" aria-label="Uygulamalara git">↓</a></section>
   </main>
   <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark">❄</span><span>WINTER <i>DEVELOPER</i></span></a><span>© 2026 · kışı seven bir yazılımcı tarafından yapıldı <b>❄</b></span><a href="#top">Başa dön ↑</a></footer>
 <script src="winter-ai.js?v=2" defer></script>
+<script src="tanitim.js" defer></script>
+<script src="duyuru.js" data-site="winterdeveloper" defer></script>
 </body>
 </html>

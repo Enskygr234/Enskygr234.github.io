@@ -19,6 +19,7 @@
       if (p.web) n.appendChild(link(p.cat === "game" ? "Oyna" : "Aç", p.web));
       (p.dl || []).forEach(function (x) { n.appendChild(link((x.name ? x.name + " · " : "") + x.kind + " için indir", x.url)); });
       if (!n.children.length) n.appendChild(link("GitHub'da gör", "https://github.com/Enskygr234/" + p.id));
+      if (p.video) { var t = document.createElement("button"); t.type = "button"; t.textContent = "Tanıtımı izle"; t.setAttribute("aria-label", p.title + " tanıtımını izle"); t.dataset.video = p.video; t.dataset.ad = p.title; n.appendChild(t); }
       c.append(i, h, d, n); grid.appendChild(c);
     });
     if (!l.length) { var b = document.createElement("p"); b.className = "list-empty"; b.textContent = "Bununla eşleşen proje yok. Başka bir kelime dene."; grid.appendChild(b); }

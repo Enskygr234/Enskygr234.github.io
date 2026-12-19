@@ -1,0 +1,34 @@
+/* Tanitimlar ve duyurular */
+.duyuru-section{padding:0 0 62px}.duyuru-section .wd-kartlar{display:block}
+.duyuru-section .wd-kart{--wd-metin:#1d3447;--wd-soluk:#4d6877;--wd-cizgi:#cfdfe6;--wd-buz:#23617f;font-family:'Manrope',sans-serif;background:#fbfdfe;border-radius:13px;padding:22px 24px}
+.duyuru-section .wd-kart+.wd-kart{margin-top:12px}
+.duyuru-section .wd-kart:hover{transform:none;box-shadow:none;border-color:#a9ccda}.duyuru-section .wd-kart::before{display:none}
+.duyuru-section .wd-kart.wd-sabit{background:#fbfdfe;border-color:#a9ccda}
+.duyuru-section .wd-kart.wd-sabit::after{content:"Yeni";background:#dcf0f6;color:#23617f;font-family:'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;font-size:12px}
+.duyuru-section .wd-kart h3{font:600 22px 'Space Grotesk',sans-serif;letter-spacing:-.03em}.duyuru-section .wd-kart p{font-size:15px}
+.duyuru-section .wd-kart-link{font:600 14px 'Space Grotesk',sans-serif;min-height:40px}
+
+.tanitim-section{padding:94px 0 90px;background:#16293a;color:#eaf4f8}
+.tanitim-section .eyebrow{color:#a9c7d5}.tanitim-section .apps-heading h2{color:#f2f9fb}.tanitim-section .apps-heading h2 span{color:#8fd3e8}.tanitim-section .apps-heading>p{color:#b3cbd6;font-size:15px}
+.fd-tanitim{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;margin-bottom:56px}
+.tv-kapak{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0d1b28;cursor:pointer;aspect-ratio:16/9;color:#fff}
+.tv-kapak img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.tv-kapak:hover img{transform:scale(1.03)}
+.tv-oynat{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:#c8f0f5;color:#173d51;font:600 13px 'Space Grotesk',sans-serif}
+.tv-oynat::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.fd-yazi h3{font:600 clamp(28px,3.2vw,40px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.05em;margin:0 0 14px}
+.fd-yazi p,.fd-yazi li{font-size:15px;line-height:1.7;color:#c3d7e0}.fd-yazi p{margin:0 0 14px}.fd-yazi ul{margin:0 0 22px;padding:0 0 0 18px}.fd-yazi li::marker{color:#8fd3e8}
+.fd-dugme{display:flex;flex-wrap:wrap;gap:8px}.fd-dugme a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:30px;border:1px solid #47657a;color:#eaf4f8;text-decoration:none;font:600 14px 'Space Grotesk',sans-serif}.fd-dugme a:first-child{background:#c8f0f5;border-color:#c8f0f5;color:#173d51}.fd-dugme a:hover{background:#fff;border-color:#fff;color:#173d51}
+.tv-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.tv-liste h3{font:600 18px 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:12px 0 3px;color:#f2f9fb}.tv-liste p{margin:0;font-size:14px;line-height:1.55;color:#b3cbd6}
+.tanitim-section :focus-visible{outline-color:#c8f0f5}
+
+.tv{width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:16px;background:#0d1b28;color:#f2f9fb;overflow:hidden}.tv::backdrop{background:#07111bd9}
+.tv-ust{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px}.tv-ust h2{flex:1;min-width:0;margin:0;font:600 18px 'Space Grotesk',sans-serif}
+.tv-git{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:30px;background:#c8f0f5;color:#173d51;text-decoration:none;font:600 13px 'Space Grotesk',sans-serif;white-space:nowrap}.tv-git[hidden]{display:none}
+.tv-kapat{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#22394c;color:#fff;font-size:24px;line-height:1;cursor:pointer}.tv-kapat:hover{background:#397b9b}
+.tv video{display:block;width:100%;max-height:calc(100dvh - 92px);background:#000}.tv :focus-visible{outline-color:#c8f0f5}
+.list-links button{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:30px;font:600 13px 'Space Grotesk',sans-serif;color:#2c566d;border:1px solid #c5d9e2;background:none;cursor:pointer}.list-links button:hover{background:#397b9b;border-color:#397b9b;color:#fff}
+@media(max-width:860px){.fd-tanitim{grid-template-columns:1fr;gap:24px}.tv-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tanitim-section{padding:68px 0}}
+@media(max-width:520px){.tv-liste{gap:20px 12px}.tv-liste .tv-oynat{left:8px;bottom:8px;padding:7px 11px}.tv-liste h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tv-kapak img{transition:none}.tv-kapak:hover img{transform:none}}
