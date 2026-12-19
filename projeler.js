@@ -1,11 +1,7 @@
 /* Butun projeler: liste projects.js dosyasindan gelir */
 (function () {
   "use strict";
-  var ek = [
-    { id: "winter-araclar", title: "Winter Araçları", icon: "❄️", cat: "tool", desc: "Not, odak, JSON, toplu dosya adı ve birim dönüştürme: beş küçük Windows uygulaması tek kurulumda.", web: null, dl: [{ kind: "Windows", url: "/downloads/WinterDeveloperSetup.exe" }] },
-    { id: "kristal-avcisi", title: "Winter Kristal Avcısı", icon: "💎", cat: "game", desc: "3D karlı vadide 8 kristali topla. Çevrimdışı oynanır.", web: null, dl: [{ kind: "Windows", url: "/downloads/WinterKristalAvcisi.exe" }] }
-  ];
-  var hepsi = (window.P || []).slice(); hepsi.splice(3, 0, ek[1], ek[0]);
+  var hepsi = (window.P || []).slice();
   var grid = document.getElementById("liste"), ara = document.getElementById("ara"), dugmeler = document.querySelectorAll(".filter"), tur = "";
   var say = document.getElementById("say");
   function kucuk(s) { return s.toLocaleLowerCase("tr"); }
