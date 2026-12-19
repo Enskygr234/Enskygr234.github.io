@@ -1,18 +1,18 @@
 {
-  "guncelleme": "2026-12-17T18:40:00.000Z",
+  "guncelleme": "2026-12-19T11:30:00.000Z",
   "duyurular": [
     {
-      "id": "floatingdock-2-0",
+      "id": "floatingdock-2-1",
       "aktif": true,
       "siteler": [
         "winterdeveloper"
       ],
       "bicim": "kart",
       "sabit": true,
-      "tarih": "2026-12-17",
-      "baslik": "FloatingDock 2.0 yayında",
-      "metin": "Windows için yüzen dock'umuz sıfırdan tasarlandı.\n\n• Uygulamalar, müzik ve saat tek dock'ta\n• Üstte CPU sıcaklığı, CPU ve RAM kullanımı\n• PIN'li güvenlik kilidi: biri klavyeye ya da fareye dokununca siren çalar\n• Canlı önizlemeli ayarlar\n\nÜcretsiz, Windows 11 ve 10'da çalışır.",
-      "link": "https://github.com/Enskygr234/FloatingDock/releases/tag/v2.0.0",
+      "tarih": "2026-12-19",
+      "baslik": "FloatingDock 2.1 yayında",
+      "metin": "Artık telefonun da bilgisayarına bağlanıyor.\n\n• Telefon bildirimleri, pano, dosya ve pil yüzdesi bilgisayarda (Android)\n• Pano geçmişi: son kopyaladıkların dock'ta\n• Oyun modu: oyunda dock çekilir, köşede sıcaklık kalır\n• Çalışma alanları ve yenilenen Başlat menüsü\n\nÜcretsiz, Windows 11 ve 10'da çalışır.",
+      "link": "https://github.com/Enskygr234/FloatingDock/releases/tag/v2.1.0",
       "linkMetni": "Sürümü indir"
     }
   ]
