@@ -1,6 +1,21 @@
 {
-  "guncelleme": "2026-12-19T11:30:00.000Z",
+  "guncelleme": "2026-12-20T12:30:00.000Z",
   "duyurular": [
+    {
+      "id": "floatingdock-2-2-yakinda",
+      "aktif": true,
+      "siteler": [
+        "winterdeveloper"
+      ],
+      "bicim": "kart",
+      "sabit": true,
+      "tarih": "2026-12-20",
+      "bitis": "2026-12-31",
+      "baslik": "Yakında: FloatingDock 2.2",
+      "metin": "Biri uyandı. 1 Ocak'ta geliyor, fragmanı şimdi izleyebilirsin.",
+      "link": "#floatingdock-2-2",
+      "linkMetni": "Fragmana git"
+    },
     {
       "id": "floatingdock-2-1",
       "aktif": true,
@@ -8,7 +23,7 @@
         "winterdeveloper"
       ],
       "bicim": "kart",
-      "sabit": true,
+      "sabit": false,
       "tarih": "2026-12-19",
       "baslik": "FloatingDock 2.1 yayında",
       "metin": "Artık telefonun da bilgisayarına bağlanıyor.\n\n• Telefon bildirimleri, pano, dosya ve pil yüzdesi bilgisayarda (Android)\n• Pano geçmişi: son kopyaladıkların dock'ta\n• Oyun modu: oyunda dock çekilir, köşede sıcaklık kalır\n• Çalışma alanları ve yenilenen Başlat menüsü\n\nÜcretsiz, Windows 11 ve 10'da çalışır.",
