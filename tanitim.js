@@ -14,6 +14,15 @@
     pencere.addEventListener("click", function (e) { if (e.target === pencere) pencere.close(); });
     pencere.addEventListener("close", function () { video.pause(); video.removeAttribute("src"); video.load(); if (donus) donus.focus(); });
   }
+  // Listenin kalanı istenince açılır; betik çalışmazsa hepsi görünür kalır
+  var liste = document.getElementById("tv-liste"), hepsi = document.getElementById("tv-hepsi");
+  if (liste && hepsi) {
+    liste.classList.add("tv-kapali"); hepsi.hidden = false;
+    hepsi.addEventListener("click", function () {
+      liste.classList.remove("tv-kapali"); hepsi.setAttribute("aria-expanded", "true"); hepsi.hidden = true;
+      var ilk = liste.querySelector(".tv-ek button"); if (ilk) ilk.focus();
+    });
+  }
   document.addEventListener("click", function (e) {
     var d = e.target.closest && e.target.closest("[data-video]");
     if (!d) return;

@@ -50,3 +50,7 @@
 .wd-kart-link:hover::after { transform: translateX(3px); }
 @media (max-width: 640px) { .wd-bant { padding: 10px 12px; font-size: .88rem; } .wd-popup-alt { flex-direction: column-reverse; } .wd-popup-alt .wd-dugme { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .wd-perde, .wd-popup { animation: none; } .wd-kart, .wd-dugme { transition: none; } .wd-kart:hover { transform: none; } }
+.wd-devam summary { display: inline-flex; align-items: center; min-height: 40px; color: var(--wd-buz); font-weight: 600; font-size: .9rem; cursor: pointer; }
+.wd-devam summary::marker { content: ""; } .wd-devam summary::-webkit-details-marker { display: none; }
+.wd-devam summary::after { content: "+"; margin-left: 7px; font-size: 1.15em; } .wd-devam[open] summary::after { content: "−"; }
+.wd-devam p { margin: 2px 0 6px; }

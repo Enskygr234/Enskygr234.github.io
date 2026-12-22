@@ -117,7 +117,15 @@
       tarih.dateTime = d.tarih || "";
       li.appendChild(tarih);
       if (d.baslik) li.appendChild(el("h3", null, d.baslik));
-      if (d.metin) li.appendChild(el("p", null, d.metin));
+      // Uzun duyuruda ilk paragraf görünür, kalanı açılır
+      var metin = d.metin || "", bol = metin.length > 160 ? metin.indexOf("\n\n") : -1;
+      if (metin) li.appendChild(el("p", null, bol > 0 ? metin.slice(0, bol) : metin));
+      if (bol > 0) {
+        var ac = el("details", "wd-devam");
+        ac.appendChild(el("summary", null, "Neler var?"));
+        ac.appendChild(el("p", null, metin.slice(bol).trim()));
+        li.appendChild(ac);
+      }
       var a = baglanti(d, "wd-kart-link");
       if (a) li.appendChild(a);
       ul.appendChild(li);

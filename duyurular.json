@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-20T12:30:00.000Z",
+  "guncelleme": "2026-12-22T19:20:00.000Z",
   "duyurular": [
     {
       "id": "floatingdock-2-2-yakinda",
@@ -9,10 +9,10 @@
       ],
       "bicim": "kart",
       "sabit": true,
-      "tarih": "2026-12-20",
+      "tarih": "2026-12-22",
       "bitis": "2026-12-31",
-      "baslik": "Yakında: FloatingDock 2.2",
-      "metin": "Biri uyandı. 1 Ocak'ta geliyor, fragmanı şimdi izleyebilirsin.",
+      "baslik": "FloatingDock 2.2: ikinci fragman geldi",
+      "metin": "Kapsülün artık bir suratı var: güler, kızar, uyur. 1 Ocak'ta geliyor.",
       "link": "#floatingdock-2-2",
       "linkMetni": "Fragmana git"
     },
