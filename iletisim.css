@@ -1,0 +1,74 @@
+/* Winter Developer iletişim sayfası */
+:root{--ink:#1d3447;--koyu:#1c3548;--mavi:#397b9b;--buz:#dcf0f6;--soluk:#5a7382;--cizgi:#cfdfe6}
+*{margin:0;padding:0;box-sizing:border-box}
+html:not(.ok) body{visibility:hidden}
+[hidden],.tuzak{display:none!important}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:22px 20px 28px;overflow-x:hidden;background:linear-gradient(135deg,#e6f1f6,#f7fbfc 50%,#dfeef4);color:var(--ink);font:16px/1.6 'Space Grotesk',Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mavi);outline-offset:3px}
+
+/* Kar */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow span{position:absolute;top:-24px;border-radius:50%;background:#8cc4dd;animation:kar linear infinite}
+.snow .tane{background:none;border-radius:0;color:#79b3cf;line-height:1}
+@keyframes kar{50%{transform:translate(28px,55vh) rotate(160deg)}to{transform:translate(-14px,112vh) rotate(340deg)}}
+
+/* Üst kısım */
+header{position:relative;width:100%;max-width:1180px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
+.brand i{font-style:normal;color:var(--mavi)}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--buz);color:var(--mavi)}
+.geri{font-size:14px;font-weight:600;padding:10px 0}.geri:hover{color:var(--mavi)}
+
+/* Kart */
+.container{position:relative;width:100%;max-width:620px;margin:auto;padding:42px;background:rgba(255,255,255,.9);border:1px solid var(--cizgi);border-radius:22px;box-shadow:0 24px 70px #284b5c24;animation:gel .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes gel{from{opacity:0;transform:translateY(35px) scale(.97)}}
+.container.salla{animation:salla .45s}
+@keyframes salla{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tag{color:var(--mavi);font-size:14px;font-weight:700;margin-bottom:8px}
+h1,h2{font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.045em}
+h2{font-size:30px}
+.description{color:var(--soluk);margin:12px 0 28px;overflow-wrap:anywhere}
+
+/* Form */
+.form-group{position:relative;margin-bottom:20px;animation:kay .6s ease both}
+.form-group:nth-of-type(1){animation-delay:.15s}.form-group:nth-of-type(2){animation-delay:.25s}.form-group:nth-of-type(3){animation-delay:.35s}.form-group:nth-of-type(4){animation-delay:.45s}
+@keyframes kay{from{opacity:0;transform:translateX(-18px)}}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:8px;transition:color .25s}
+.form-group:focus-within label{color:var(--mavi)}
+.form-group input,select,textarea{width:100%;padding:14px 15px;border:1px solid #9fb9c5;border-radius:12px;outline:none;background:#f8fcfd;transition:border-color .25s,box-shadow .25s,background .25s}
+textarea{display:block;min-height:135px;resize:vertical}
+.form-group :is(input,select,textarea):focus{border-color:var(--mavi);background:#fff;box-shadow:0 0 0 4px #397b9b26}
+.form-group::after{content:"❄";position:absolute;right:2px;top:0;color:var(--mavi);transform:scale(0) rotate(-180deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.form-group.tamam::after{transform:none}
+
+/* Buton */
+button{position:relative;overflow:hidden;width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:12px;background:var(--koyu);color:#f3f8fa;font-weight:700;cursor:pointer;transition:background .3s,transform .3s,box-shadow .3s}
+button::before{content:"";position:absolute;inset:0 auto 0 -100%;width:60%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg)}
+.ucak{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:transform .3s}
+@media(hover:hover){button:hover{background:var(--mavi);transform:translateY(-3px);box-shadow:0 12px 28px #397b9b4d}button:hover::before{left:150%;transition:left .7s}button:hover .ucak{transform:translate(4px,-4px)}}
+button:active{transform:scale(.98)}
+button:disabled{cursor:wait;background:var(--mavi)}
+button:disabled .ucak{animation:suzul .9s ease-in-out infinite alternate}
+@keyframes suzul{from{transform:translate(-3px,3px)}to{transform:translate(5px,-5px) rotate(8deg)}}
+.gitti .ucak{animation:uc .6s ease-in forwards}
+@keyframes uc{to{transform:translate(260px,-60px) rotate(12deg);opacity:0}}
+#durum{margin-top:14px;color:#b3261e;font-weight:600}#durum:empty{display:none}
+.bilgi{margin-top:14px;font-size:13px;color:var(--soluk)}
+
+/* Gönderildi */
+.success{text-align:center;outline:none;animation:gel .5s ease both}
+.zarf{width:170px;margin-bottom:18px;overflow:visible}
+.zarf .arka{fill:#a9cddd}.zarf .kapak{fill:#8fbdd1}.zarf .on{fill:#c9e4ee}
+.zarf .kagit{animation:kagit .8s .25s cubic-bezier(.34,1.56,.64,1) both}
+.zarf rect{fill:#fff;stroke:var(--cizgi)}
+.tik{fill:none;stroke:var(--mavi);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:ciz .5s .85s ease-out both}
+@keyframes kagit{from{transform:translateY(46px)}}
+@keyframes ciz{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.patla{position:absolute;left:50%;top:110px;color:#5ba3c2;pointer-events:none;animation:patla 1.300s ease-out forwards}
+@keyframes patla{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(220deg);opacity:0}}
+
+footer{position:relative;font-size:13px;color:var(--soluk)}
+@media(max-width:500px){.container{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow,.patla{display:none}}

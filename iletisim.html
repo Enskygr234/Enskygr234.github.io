@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <script src="guard.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <meta name="description" content="Winter Developer'a mesaj bırak: proje fikri, soru, öneri ya da hata bildirimi.">
+  <link rel="canonical" href="https://enskygr234.github.io/iletisim.html">
+  <title>İletişim — Winter Developer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="iletisim.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">❄</span><span>WINTER <i>DEVELOPER</i></span></a>
+    <a class="geri" href="./">← Siteye dön</a>
+  </header>
+
+  <main class="container" id="kart">
+    <div id="formContent">
+      <div class="tag">İletişim</div>
+      <h1>Bir mesaj bırak.</h1>
+      <p class="description">Soruların, fikirlerin veya projelerin mi var? Bana yaz, sana döneyim.</p>
+
+      <form id="contactForm">
+        <!-- web3forms.com'dan mailine gelen anahtarı ANAHTARIN yerine yapıştır -->
+        <input type="hidden" name="access_key" value="ANAHTARIN">
+        <!-- Spam tuzağı, dokunma -->
+        <input type="checkbox" name="botcheck" class="tuzak" tabindex="-1" aria-hidden="true">
+
+        <div class="form-group">
+          <label for="name">Ad Soyad</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Adın ve soyadın" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-posta</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="mail@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Konu</label>
+          <select id="subject" name="subject" required>
+            <option value="">Bir konu seç</option>
+            <option>Site Yaptırmak İstiyorum</option>
+            <option>Genel Soru</option>
+            <option>Teknik Destek</option>
+            <option>İş Birliği</option>
+            <option>Hata Bildirimi</option>
+            <option>Öneri</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Mesaj</label>
+          <textarea id="message" name="message" placeholder="Mesajını yaz..." required></textarea>
+        </div>
+
+        <button type="submit" id="gonder">
+          <span id="gonderYazi">Mesajı Gönder</span>
+          <svg class="ucak" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 22 2l-6 20-4.500-8z"/><path d="M11.500 14 22 2"/></svg>
+        </button>
+        <p id="durum" role="alert"></p>
+        <p class="bilgi">Mesajın Web3Forms üzerinden bana ulaşır. Bilgilerini sadece sana cevap vermek için kullanırım.</p>
+        <noscript><p class="bilgi">Formu göndermek için JavaScript açık olmalı.</p></noscript>
+      </form>
+    </div>
+
+    <div class="success" id="success" tabindex="-1" hidden>
+      <svg class="zarf" viewBox="0 0 160 130" aria-hidden="true">
+        <path class="arka" d="M20 50h120v68a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z"/>
+        <path class="kapak" d="M20 50 80 8l60 42z"/>
+        <g class="kagit"><rect x="36" y="22" width="88" height="84" rx="6"/><path class="tik" d="m62 58 13 13 25-27"/></g>
+        <path class="on" d="m20 52 60 42 60-42v66a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z"/>
+      </svg>
+      <h2>Mesajın ulaştı!</h2>
+      <p class="description">Teşekkürler <b id="isim"></b>. En kısa sürede sana dönerim.</p>
+      <button type="button" id="yeni">Yeni mesaj yaz</button>
+    </div>
+  </main>
+
+  <footer>© 2026 Winter Developer</footer>
+  <script src="iletisim.js" defer></script>
+</body>
+</html>
