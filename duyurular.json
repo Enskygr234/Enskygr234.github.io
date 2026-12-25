@@ -1,18 +1,18 @@
 {
-  "guncelleme": "2026-12-22T19:20:00.000Z",
+  "guncelleme": "2026-12-25T18:10:00.000Z",
   "duyurular": [
     {
-      "id": "floatingdock-2-2-yakinda",
+      "id": "floatingdock-2-2-son-fragman",
       "aktif": true,
       "siteler": [
         "winterdeveloper"
       ],
       "bicim": "kart",
       "sabit": true,
-      "tarih": "2026-12-22",
+      "tarih": "2026-12-25",
       "bitis": "2026-12-31",
-      "baslik": "FloatingDock 2.2: ikinci fragman geldi",
-      "metin": "Kapsülün artık bir suratı var: güler, kızar, uyur. 1 Ocak'ta geliyor.",
+      "baslik": "FloatingDock 2.2: son fragman geldi",
+      "metin": "Artık dock'unda biri yaşıyor: yürür, zıplar, uyur. 1 Ocak'ta geliyor.",
       "link": "#floatingdock-2-2",
       "linkMetni": "Fragmana git"
     },
